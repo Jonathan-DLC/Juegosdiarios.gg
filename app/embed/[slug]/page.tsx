@@ -1,0 +1,64 @@
+import Script from "next/script";
+import { notFound } from "next/navigation";
+import { games, getGame } from "@/lib/games";
+
+type PageProps = {
+  params: Promise<{
+    slug: string;
+  }>;
+};
+
+export function generateStaticParams() {
+  return games.map((game) => ({
+    slug: game.slug,
+  }));
+}
+
+export default async function EmbedPage({ params }: PageProps) {
+  const { slug } = await params;
+  const game = getGame(slug);
+
+  if (!game) {
+    notFound();
+  }
+
+  if (game.status !== "ready") {
+    return (
+      <main className="embed-document flex min-h-screen items-center justify-center p-6 text-center">
+        <div>
+          <h1 className="text-xl font-bold">ROM pendiente</h1>
+          <p className="mt-2 max-w-lg text-sm text-[color:var(--muted)]">
+            Este juego todavia no esta marcado como listo en el catalogo.
+          </p>
+        </div>
+      </main>
+    );
+  }
+
+  const emulatorConfig = [
+    `window.EJS_player = "#game";`,
+    `window.EJS_core = ${JSON.stringify(game.core)};`,
+    `window.EJS_gameUrl = ${JSON.stringify(game.romUrl)};`,
+    `window.EJS_gameName = ${JSON.stringify(game.title)};`,
+    `window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";`,
+    `window.EJS_startOnLoaded = true;`,
+    `window.EJS_threads = false;`,
+    game.biosUrl ? `window.EJS_biosUrl = ${JSON.stringify(game.biosUrl)};` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  return (
+    <main className="embed-document">
+      <div className="ejs-stage h-screen w-screen">
+        <div id="game" />
+      </div>
+      <script dangerouslySetInnerHTML={{ __html: emulatorConfig }} />
+      <Script
+        id="emulatorjs-loader"
+        src="https://cdn.emulatorjs.org/stable/data/loader.js"
+        strategy="afterInteractive"
+      />
+    </main>
+  );
+}
