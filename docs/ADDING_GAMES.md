@@ -43,6 +43,7 @@ public/covers/mi-juego.svg
 - SNES: `snes`
 - Game Boy: `gb`
 - Game Boy Advance: `gba`
+- MAME 2003: `mame2003`
 - Nintendo 64: `n64`
 - Nintendo DS: `nds`
 - Sega Mega Drive: `segaMD`
@@ -52,3 +53,28 @@ public/covers/mi-juego.svg
 - Arcade: `arcade`
 - MAME 2003: `mame2003`
 - Atari 2600: `atari2600`
+
+## MAME / Arcade
+
+Para MAME, guarda el romset como `.zip`:
+
+```text
+public/roms/mame/mslug2.zip
+```
+
+La entrada del catalogo debe apuntar al zip, no a la carpeta descomprimida:
+
+```ts
+{
+  slug: "metal-slug-2",
+  title: "Metal Slug 2",
+  system: "MAME",
+  core: "mame2003",
+  romUrl: "/roms/mame/mslug2.zip",
+  coverUrl: "/covers/mame/mslug2.jpg",
+  description: "Arcade run and gun de SNK.",
+  year: "1998",
+  players: "1-2",
+  status: "ready",
+}
+```

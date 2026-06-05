@@ -9,6 +9,7 @@ Juegos configurados:
 - Contra - NES
 - Donkey Kong Country 3 - SNES
 - Dragon Ball Advanced Adventure - Game Boy Advance
+- Metal Slug 2 - MAME
 
 Cada juego usa una ROM local dentro de `public/roms/` y una caratula local dentro de `public/covers/`.
 
@@ -49,6 +50,7 @@ http://localhost:3000
 public/roms/nes/
 public/roms/snes/
 public/roms/gba/
+public/roms/mame/
 ```
 
 2. Copia la caratula a la carpeta equivalente:
@@ -57,6 +59,7 @@ public/roms/gba/
 public/covers/nes/
 public/covers/snes/
 public/covers/gba/
+public/covers/mame/
 ```
 
 3. Edita `lib/games.ts` y agrega o actualiza una entrada:

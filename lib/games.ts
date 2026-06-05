@@ -70,6 +70,19 @@ export const games: Game[] = [
     players: "1",
     status: "ready",
   },
+  {
+    slug: "metal-slug-2",
+    title: "Metal Slug 2",
+    system: "MAME",
+    core: "mame2003",
+    romUrl: "/roms/mame/mslug2.zip",
+    coverUrl: "/covers/mame/mslug2.jpg",
+    description:
+      "Arcade run and gun de SNK con accion intensa, vehiculos, prisioneros por rescatar y combates cooperativos contra ejercitos y criaturas inesperadas.",
+    year: "1998",
+    players: "1-2",
+    status: "ready",
+  },
 ];
 
 export function getGame(slug: string) {

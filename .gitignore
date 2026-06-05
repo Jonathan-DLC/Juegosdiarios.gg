@@ -25,6 +25,9 @@ pnpm-debug.log*
 .dev-logs
 .npm-cache
 
+# local unpacked arcade rom folders; EmulatorJS uses the zipped rom
+public/roms/mame/mslug2/
+
 # misc
 .DS_Store
 Thumbs.db
