@@ -74,9 +74,10 @@ export const games: Game[] = [
     slug: "metal-slug-2",
     title: "Metal Slug 2",
     system: "MAME",
-    core: "mame2003",
+    core: "arcade",
     romUrl: "/roms/mame/mslug2.zip",
     coverUrl: "/covers/mame/mslug2.jpg",
+    biosUrl: "/roms/mame/neogeo.zip",
     description:
       "Arcade run and gun de SNK con accion intensa, vehiculos, prisioneros por rescatar y combates cooperativos contra ejercitos y criaturas inesperadas.",
     year: "1998",

@@ -41,9 +41,10 @@ export default async function EmbedPage({ params }: PageProps) {
     `window.EJS_gameUrl = ${JSON.stringify(game.romUrl)};`,
     `window.EJS_gameName = ${JSON.stringify(game.title)};`,
     `window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";`,
-    `window.EJS_startOnLoaded = true;`,
-    `window.EJS_threads = false;`,
     game.biosUrl ? `window.EJS_biosUrl = ${JSON.stringify(game.biosUrl)};` : "",
+    `window.EJS_startOnLoaded = true;`,
+    `window.EJS_color = "#0a0e27";`,
+    `window.EJS_VirtualGamepadSettings = { enabled: true };`,
   ]
     .filter(Boolean)
     .join("\n");
