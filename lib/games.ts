@@ -84,6 +84,20 @@ export const games: Game[] = [
     players: "1-2",
     status: "ready",
   },
+  {
+    slug: "bloody-roar-2",
+    title: "Bloody Roar 2",
+    system: "PlayStation",
+    core: "psx",
+    romUrl: "/roms/ps1/Bloody%20Roar%20II%20%28USA%29.bin",
+    coverUrl: "/covers/ps1/Bloody_Roar_II.jpg",
+    biosUrl: "/roms/ps1/psx.zip",
+    description:
+      "Juego de peleas 3D donde los luchadores se transforman en bestias poderosas. Combina combos rápidos con transformaciones animales para dominar el ring.",
+    year: "1999",
+    players: "1-2",
+    status: "ready",
+  },
 ];
 
 export function getGame(slug: string) {
