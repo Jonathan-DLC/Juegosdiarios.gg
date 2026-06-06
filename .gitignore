@@ -31,8 +31,9 @@ public/roms/mame/mslug2/
 # tools (binarios locales, no van al repo)
 /tools
 
-# ROMs de PS1 (se sirven desde Cloudflare R2, no desde Vercel)
+# ROMs de PS1 y PSP (se sirven desde Cloudflare R2, no desde Vercel)
 public/roms/ps1/
+public/roms/psp/
 
 # misc
 .DS_Store

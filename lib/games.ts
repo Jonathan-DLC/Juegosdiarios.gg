@@ -9,6 +9,7 @@ export type EmulatorCore =
   | "segaMS"
   | "segaGG"
   | "psx"
+  | "psp"
   | "arcade"
   | "mame2003"
   | "atari2600";
@@ -28,6 +29,7 @@ export type Game = {
   status: GameStatus;
   favorite?: boolean;
   biosUrl?: string;
+  threads?: boolean;
 };
 
 export const games: Game[] = [
@@ -84,6 +86,21 @@ export const games: Game[] = [
     year: "1998",
     players: "1-2",
     status: "ready",
+  },
+  {
+    slug: "gta-vice-city-stories",
+    title: "GTA: Vice City Stories",
+    system: "PSP",
+    core: "psp",
+    romUrl:
+      "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/psp/GTA-Vice-City-Stories.iso",
+    coverUrl: "/covers/psp/Grand-Theft-Auto-Vice-City-Stories.jpg",
+    description:
+      "Precuela de Vice City ambientada en 1984. Controla a Vic Vance en una ciudad llena de crimen, negocios ilegales y acción en mundo abierto.",
+    year: "2006",
+    players: "1",
+    status: "ready",
+    threads: true,
   },
   {
     slug: "bloody-roar-2",
