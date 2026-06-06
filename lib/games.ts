@@ -89,9 +89,9 @@ export const games: Game[] = [
     title: "Bloody Roar 2",
     system: "PlayStation",
     core: "psx",
-    romUrl: "/roms/ps1/Bloody%20Roar%20II%20%28USA%29.bin",
+    romUrl: "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/ps1/Bloody-Roar-II.bin",
     coverUrl: "/covers/ps1/Bloody_Roar_II.jpg",
-    biosUrl: "/roms/ps1/psx.zip",
+    biosUrl: "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/ps1/psx.zip",
     description:
       "Juego de peleas 3D donde los luchadores se transforman en bestias poderosas. Combina combos rápidos con transformaciones animales para dominar el ring.",
     year: "1999",
