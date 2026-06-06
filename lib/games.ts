@@ -88,19 +88,34 @@ export const games: Game[] = [
     status: "ready",
   },
   {
-    slug: "gta-vice-city-stories",
-    title: "GTA: Vice City Stories",
-    system: "PSP",
-    core: "psp",
+    slug: "marvel-vs-capcom",
+    title: "Marvel vs. Capcom",
+    system: "PlayStation",
+    core: "psx",
     romUrl:
-      "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/psp/GTA-Vice-City-Stories.iso",
-    coverUrl: "/covers/psp/Grand-Theft-Auto-Vice-City-Stories.jpg",
+      "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/ps1/Marvel-vs-Capcom.chd",
+    coverUrl: "/covers/ps1/Marvel-Vs.Capcom.jpg",
+    biosUrl: "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/ps1/psx.zip",
     description:
-      "Precuela de Vice City ambientada en 1984. Controla a Vic Vance en una ciudad llena de crimen, negocios ilegales y acción en mundo abierto.",
-    year: "2006",
+      "Juego de peleas 2D que enfrenta a los heroes de Marvel contra los personajes de Capcom. Combina ataques especiales, asistencias y combos devastadores en combates frenéticos.",
+    year: "1999",
+    players: "1-2",
+    status: "ready",
+  },
+  {
+    slug: "crash-bandicoot",
+    title: "Crash Bandicoot",
+    system: "PlayStation",
+    core: "psx",
+    romUrl:
+      "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/ps1/Crash-Bandicoot.chd",
+    coverUrl: "/covers/ps1/crash_bandicoot.jpeg",
+    biosUrl: "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/ps1/psx.zip",
+    description:
+      "Plataformas 3D clasico de PlayStation. Controla a Crash a traves de niveles llenos de obstaculos, cajas y enemigos mientras derrotas al Doctor Neo Cortex.",
+    year: "1996",
     players: "1",
     status: "ready",
-    threads: true,
   },
   {
     slug: "bloody-roar-2",
