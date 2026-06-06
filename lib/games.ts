@@ -52,7 +52,8 @@ export const games: Game[] = [
     core: "snes",
     romUrl: "/roms/snes/Donkey-Kong-Country-3.sfc",
     coverUrl: "/covers/snes/Donkey-Kong-Country-3-Dixie-Kongs.jpg",
-    description: "Aventura de plataformas con Dixie y Kiddy Kong. Explora las Islas del Norte, recolecta bananas y barrilones mientras enfrentas al ejército Kremling de KAOS.",
+    description:
+      "Aventura de plataformas con Dixie y Kiddy Kong. Explora las Islas del Norte, recolecta bananas y barrilones mientras enfrentas al ejército Kremling de KAOS.",
     year: "1996",
     players: "1-2",
     status: "ready",
@@ -89,7 +90,8 @@ export const games: Game[] = [
     title: "Bloody Roar 2",
     system: "PlayStation",
     core: "psx",
-    romUrl: "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/ps1/Bloody-Roar-II.bin",
+    romUrl:
+      "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/ps1/Bloody-Roar-II.chd",
     coverUrl: "/covers/ps1/Bloody_Roar_II.jpg",
     biosUrl: "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/ps1/psx.zip",
     description:
