@@ -335,6 +335,31 @@ export const games: Game[] = [
     year: "1996",
     players: "1-4",
     status: "ready",
+  },
+  {
+    slug: "kof-98",
+    title: "The King of Fighters '98",
+    system: "Arcade",
+    core: "mame2003",
+    romUrl: "/roms/mame/kof98.zip",
+    coverUrl: "/covers/mame/kof98.jpg",
+    biosUrl: "/roms/mame/neogeo.zip",
+    description: "El aclamado juego de lucha crossover de SNK que reúne a los mejores luchadores de la franquicia en un torneo épico.",
+    year: "1998",
+    players: "1-2",
+    status: "ready",
+  },
+  {
+    slug: "cadillacs-and-dinosaurs",
+    title: "Cadillacs and Dinosaurs",
+    system: "Arcade",
+    core: "mame2003",
+    romUrl: "/roms/mame/dino.zip",
+    coverUrl: "/covers/mame/dino.jpg",
+    description: "Un clásico y divertido Beat 'em up donde deberás abrirte paso a golpes en un mundo donde humanos y dinosaurios conviven.",
+    year: "1993",
+    players: "1-3",
+    status: "ready",
   }
 ];
 
