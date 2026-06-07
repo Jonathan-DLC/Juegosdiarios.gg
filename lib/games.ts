@@ -289,18 +289,6 @@ export const games: Game[] = [
     status: "ready",
   },
   {
-    slug: "castlevania-order-of-ecclesia",
-    title: "Castlevania: Order of Ecclesia",
-    system: "Nintendo DS",
-    core: "nds",
-    romUrl: "/roms/nds/3092%20-%20Castlevania%20-%20Order%20of%20Ecclesia%20%28Europe%29%20%28En%2CFr%2CDe%2CEs%2CIt%29.nds",
-    coverUrl: "/covers/nds/Castlevania+-+Order+of+Ecclesia.jpg",
-    description: "Únete a Shanoa, miembro de la Orden de Ecclesia, en su misión para derrotar a Drácula utilizando el innovador sistema de glifos mágicos para atacar e invocar armas.",
-    year: "2008",
-    players: "1",
-    status: "ready",
-  },
-  {
     slug: "new-super-mario-bros",
     title: "New Super Mario Bros.",
     system: "Nintendo DS",
