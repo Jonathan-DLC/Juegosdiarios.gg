@@ -81,8 +81,7 @@ export const games: Game[] = [
     romUrl:
       "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/mame/mslug2.zip",
     coverUrl: "/covers/mame/mslug2.jpg",
-    biosUrl:
-      "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/mame/neogeo.zip",
+    biosUrl: "/neogeo.zip",
     description:
       "Arcade run and gun de SNK con accion intensa, vehiculos, prisioneros por rescatar y combates cooperativos contra ejercitos y criaturas inesperadas.",
     year: "1998",
@@ -367,8 +366,7 @@ export const games: Game[] = [
     romUrl:
       "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/mame/kof98.zip",
     coverUrl: "/covers/mame/kof98.jpg",
-    biosUrl:
-      "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/mame/neogeo.zip",
+    biosUrl: "/neogeo.zip",
     description:
       "El aclamado juego de lucha crossover de SNK que reúne a los mejores luchadores de la franquicia en un torneo épico.",
     year: "1998",
