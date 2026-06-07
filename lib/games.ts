@@ -78,9 +78,11 @@ export const games: Game[] = [
     title: "Metal Slug 2",
     system: "Arcade",
     core: "arcade",
-    romUrl: "/roms/mame/mslug2.zip",
+    romUrl:
+      "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/mame/mslug2.zip",
     coverUrl: "/covers/mame/mslug2.jpg",
-    biosUrl: "/neogeo.zip",
+    biosUrl:
+      "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/mame/neogeo.zip",
     description:
       "Arcade run and gun de SNK con accion intensa, vehiculos, prisioneros por rescatar y combates cooperativos contra ejercitos y criaturas inesperadas.",
     year: "1998",
@@ -362,9 +364,11 @@ export const games: Game[] = [
     title: "The King of Fighters '98",
     system: "Arcade",
     core: "arcade",
-    romUrl: "/roms/mame/kof98.zip",
+    romUrl:
+      "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/mame/kof98.zip",
     coverUrl: "/covers/mame/kof98.jpg",
-    biosUrl: "/neogeo.zip",
+    biosUrl:
+      "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/mame/neogeo.zip",
     description:
       "El aclamado juego de lucha crossover de SNK que reúne a los mejores luchadores de la franquicia en un torneo épico.",
     year: "1998",
@@ -376,7 +380,7 @@ export const games: Game[] = [
     title: "Cadillacs and Dinosaurs",
     system: "MAME",
     core: "mame",
-    romUrl: "/roms/mame/dino.zip",
+    romUrl: "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/mame/dino.zip",
     coverUrl: "/covers/mame/dino.jpg",
     description:
       "Un clásico y divertido Beat 'em up donde deberás abrirte paso a golpes en un mundo donde humanos y dinosaurios conviven.",

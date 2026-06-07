@@ -25,7 +25,12 @@ pnpm-debug.log*
 .dev-logs
 .npm-cache
 
-# local unpacked arcade rom folders; EmulatorJS uses the zipped rom
+# ROMs de MAME (se sirven desde Cloudflare R2)
+public/roms/mame/mslug2.zip
+public/roms/mame/kof98.zip
+public/roms/mame/dino.zip
+public/roms/mame/neogeo.zip
+# local unpacked arcade rom folders
 public/roms/mame/mslug2/
 
 # tools (binarios locales, no van al repo)
