@@ -139,7 +139,8 @@ export const games: Game[] = [
     core: "nes",
     romUrl: "/roms/nes/Super_Mario_Bros_3.nes",
     coverUrl: "/covers/nes/super-mario-3.jpeg",
-    description: "Clásico juego de plataformas de Mario, el tercero de la saga. Explora mundos variados, consigue increíbles power-ups y salva a la princesa Peach de Bowser y los Koopalings.",
+    description:
+      "Clásico juego de plataformas de Mario, el tercero de la saga. Explora mundos variados, consigue increíbles power-ups y salva a la princesa Peach de Bowser y los Koopalings.",
     year: "1988",
     players: "1-2",
     status: "ready",
@@ -151,7 +152,8 @@ export const games: Game[] = [
     core: "nes",
     romUrl: "/roms/nes/Kirby%27s_Adventure.nes",
     coverUrl: "/covers/nes/kirby.jpeg",
-    description: "Acompaña a Kirby en su increíble aventura por Dream Land. Absorbe a tus enemigos para copiar sus habilidades y devolver los sueños a los habitantes del mundo.",
+    description:
+      "Acompaña a Kirby en su increíble aventura por Dream Land. Absorbe a tus enemigos para copiar sus habilidades y devolver los sueños a los habitantes del mundo.",
     year: "1993",
     players: "1",
     status: "ready",
@@ -163,7 +165,8 @@ export const games: Game[] = [
     core: "snes",
     romUrl: "/roms/snes/Donkey_Kong_Country.smc",
     coverUrl: "/covers/snes/Donkey-Kong-Country.jpg",
-    description: "El clásico original en el que Donkey y Diddy Kong recorren la isla para recuperar sus preciadas bananas robadas por el rey K. Rool.",
+    description:
+      "El clásico original en el que Donkey y Diddy Kong recorren la isla para recuperar sus preciadas bananas robadas por el rey K. Rool.",
     year: "1994",
     players: "1-2",
     status: "ready",
@@ -175,7 +178,8 @@ export const games: Game[] = [
     core: "snes",
     romUrl: "/roms/snes/Donkey_Kong_Country_2.sfc",
     coverUrl: "/covers/snes/Donkey-Kong-Country_2.jpg",
-    description: "Diddy y Dixie Kong se embarcan en una misión en la Isla Cocodrilo para rescatar a Donkey Kong del malvado Kaptain K. Rool.",
+    description:
+      "Diddy y Dixie Kong se embarcan en una misión en la Isla Cocodrilo para rescatar a Donkey Kong del malvado Kaptain K. Rool.",
     year: "1995",
     players: "1-2",
     status: "ready",
@@ -187,7 +191,8 @@ export const games: Game[] = [
     core: "snes",
     romUrl: "/roms/snes/Mega_Man_X.sfc",
     coverUrl: "/covers/snes/mega_man_X.jpg",
-    description: "La primera entrega de la serie X. Toma el control de Mega Man X, consigue armaduras y asimila los poderes de los Mavericks rebeldes.",
+    description:
+      "La primera entrega de la serie X. Toma el control de Mega Man X, consigue armaduras y asimila los poderes de los Mavericks rebeldes.",
     year: "1993",
     players: "1",
     status: "ready",
@@ -197,9 +202,11 @@ export const games: Game[] = [
     title: "Super Bomberman 5",
     system: "SNES",
     core: "snes",
-    romUrl: "/roms/snes/Super%20Bomberman%205%20%28Japan%29%20%5BT-En%20by%20Psyklax%20Beta%5D%20%5BAdd%20by%20Svambo%20v1.0%5D%20%5Bi%5D.sfc",
+    romUrl:
+      "/roms/snes/Super%20Bomberman%205%20%28Japan%29%20%5BT-En%20by%20Psyklax%20Beta%5D%20%5BAdd%20by%20Svambo%20v1.0%5D%20%5Bi%5D.sfc",
     coverUrl: "/covers/snes/bomberman_5.jpg",
-    description: "La explosiva quinta entrega de Bomberman con una gran variedad de escenarios, power-ups locos y la posibilidad de montar criaturas en frenéticas batallas multijugador.",
+    description:
+      "La explosiva quinta entrega de Bomberman con una gran variedad de escenarios, power-ups locos y la posibilidad de montar criaturas en frenéticas batallas multijugador.",
     year: "1997",
     players: "1-4",
     status: "ready",
@@ -211,7 +218,8 @@ export const games: Game[] = [
     core: "snes",
     romUrl: "/roms/snes/Super_Mario_World.smc",
     coverUrl: "/covers/snes/super-mario-world.jpg",
-    description: "La legendaria aventura en 16 bits de Mario y Luigi en la Tierra de los Dinosaurios. Además, este juego marca la primera aparición del dinosaurio Yoshi.",
+    description:
+      "La legendaria aventura en 16 bits de Mario y Luigi en la Tierra de los Dinosaurios. Además, este juego marca la primera aparición del dinosaurio Yoshi.",
     year: "1990",
     players: "1-2",
     status: "ready",
@@ -223,7 +231,8 @@ export const games: Game[] = [
     core: "snes",
     romUrl: "/roms/snes/Ultimate_Mortal_Kombat_3.sfc",
     coverUrl: "/covers/snes/mortal_kombar_3.jpeg",
-    description: "La versión definitiva de MK3, con un roster mucho más grande, fatalities brutales y los kombates frenéticos que definieron los juegos de pelea de la época.",
+    description:
+      "La versión definitiva de MK3, con un roster mucho más grande, fatalities brutales y los kombates frenéticos que definieron los juegos de pelea de la época.",
     year: "1996",
     players: "1-2",
     status: "ready",
@@ -235,7 +244,8 @@ export const games: Game[] = [
     core: "snes",
     romUrl: "/roms/snes/X-Men_Mutant_Apocalypse.sfc",
     coverUrl: "/covers/snes/X-Men_Mutant_Apocalypse.jpeg",
-    description: "Controla a los icónicos X-Men (Wolverine, Cyclops, Psylocke, Gambit y Beast) y usa sus habilidades mutantes únicas en este desafiante beat 'em up.",
+    description:
+      "Controla a los icónicos X-Men (Wolverine, Cyclops, Psylocke, Gambit y Beast) y usa sus habilidades mutantes únicas en este desafiante beat 'em up.",
     year: "1994",
     players: "1",
     status: "ready",
@@ -247,7 +257,8 @@ export const games: Game[] = [
     core: "snes",
     romUrl: "/roms/snes/Zombies%20Ate%20My%20Neighbors%20%28USA%29.sfc",
     coverUrl: "/covers/snes/zombies_ate_my_neighbors.jpg",
-    description: "Salva a tus vecinos de una masiva invasión de zombis y monstruos de película clase B, utilizando un arsenal estrafalario en compañía de un amigo.",
+    description:
+      "Salva a tus vecinos de una masiva invasión de zombis y monstruos de película clase B, utilizando un arsenal estrafalario en compañía de un amigo.",
     year: "1993",
     players: "1-2",
     status: "ready",
@@ -259,7 +270,8 @@ export const games: Game[] = [
     core: "gba",
     romUrl: "/roms/gba/0169%20-%20Wario%20Land%204%20%28E%29%28Mode7%29.gba",
     coverUrl: "/covers/gba/warioland4.jpg",
-    description: "Únete a Wario en una emocionante búsqueda por el tesoro dentro de una pirámide legendaria. Resuelve puzzles, vence jefes y escapa antes de que el tiempo se agote.",
+    description:
+      "Únete a Wario en una emocionante búsqueda por el tesoro dentro de una pirámide legendaria. Resuelve puzzles, vence jefes y escapa antes de que el tiempo se agote.",
     year: "2001",
     players: "1",
     status: "ready",
@@ -269,9 +281,11 @@ export const games: Game[] = [
     title: "The Legend of Zelda: The Minish Cap",
     system: "Game Boy Advance",
     core: "gba",
-    romUrl: "/roms/gba/1758%20-%20The%20Legend%20of%20Zelda%20-%20The%20Minish%20Cap%20%28E%29%28Independent%29.gba",
+    romUrl:
+      "/roms/gba/1758%20-%20The%20Legend%20of%20Zelda%20-%20The%20Minish%20Cap%20%28E%29%28Independent%29.gba",
     coverUrl: "/covers/gba/zelda.jpg",
-    description: "Explora Hyrule encogiendo tu tamaño gracias a un gorro mágico parlante llamado Ezlo, y descubre el mundo oculto de los Minish.",
+    description:
+      "Explora Hyrule encogiendo tu tamaño gracias a un gorro mágico parlante llamado Ezlo, y descubre el mundo oculto de los Minish.",
     year: "2004",
     players: "1",
     status: "ready",
@@ -281,9 +295,11 @@ export const games: Game[] = [
     title: "Castlevania: Dawn of Sorrow",
     system: "Nintendo DS",
     core: "nds",
-    romUrl: "/roms/nds/0105%20-%20Castlevania%20-%20Dawn%20of%20Sorrow%20%28Europe%29%20%28En%2CFr%2CDe%2CEs%2CIt%29.nds",
+    romUrl:
+      "/roms/nds/0105%20-%20Castlevania%20-%20Dawn%20of%20Sorrow%20%28Europe%29%20%28En%2CFr%2CDe%2CEs%2CIt%29.nds",
     coverUrl: "/covers/nds/Castlevania+-+Dawn+of+Sorrow.jpg",
-    description: "Un año después de Aria of Sorrow, Soma Cruz debe infiltrarse en el culto de un nuevo antagonista para evitar la resurrección de Drácula, utilizando su poder de absorber almas.",
+    description:
+      "Un año después de Aria of Sorrow, Soma Cruz debe infiltrarse en el culto de un nuevo antagonista para evitar la resurrección de Drácula, utilizando su poder de absorber almas.",
     year: "2005",
     players: "1",
     status: "ready",
@@ -293,9 +309,11 @@ export const games: Game[] = [
     title: "New Super Mario Bros.",
     system: "Nintendo DS",
     core: "nds",
-    romUrl: "/roms/nds/0479%20-%20New%20Super%20Mario%20Bros.%20%28Europe%29%20%28En%2CFr%2CDe%2CEs%2CIt%29.nds",
+    romUrl:
+      "/roms/nds/0479%20-%20New%20Super%20Mario%20Bros.%20%28Europe%29%20%28En%2CFr%2CDe%2CEs%2CIt%29.nds",
     coverUrl: "/covers/nds/New+Super+Mario+Bros.jpg",
-    description: "El clásico juego de plataformas 2D de Mario renovado con gráficos 3D. Encuentra la MegaChampiñón, explora 8 mundos con secretos y salva a Peach de Bowser Jr.",
+    description:
+      "El clásico juego de plataformas 2D de Mario renovado con gráficos 3D. Encuentra la MegaChampiñón, explora 8 mundos con secretos y salva a Peach de Bowser Jr.",
     year: "2006",
     players: "1",
     status: "ready",
@@ -307,7 +325,8 @@ export const games: Game[] = [
     core: "n64",
     romUrl: "/roms/n64/Super_Mario_64.z64",
     coverUrl: "/covers/n64/super-mario-64-u-nintendo-64.png",
-    description: "La primera aventura en 3D de Mario. Explora el castillo de la Princesa Peach, recolecta las superestrellas saltando a través de los cuadros mágicos y derrota a Bowser.",
+    description:
+      "La primera aventura en 3D de Mario. Explora el castillo de la Princesa Peach, recolecta las superestrellas saltando a través de los cuadros mágicos y derrota a Bowser.",
     year: "1996",
     players: "1",
     status: "ready",
@@ -319,7 +338,8 @@ export const games: Game[] = [
     core: "n64",
     romUrl: "/roms/n64/Legend_of_Zelda_Ocarina%20of%20Time.z64",
     coverUrl: "/covers/n64/zelda_ocarina.jpg",
-    description: "Ayuda a Link a detener a Ganondorf viajando a través del tiempo con la Ocarina. Un clásico atemporal y una de las aventuras más aclamadas de la historia.",
+    description:
+      "Ayuda a Link a detener a Ganondorf viajando a través del tiempo con la Ocarina. Un clásico atemporal y una de las aventuras más aclamadas de la historia.",
     year: "1998",
     players: "1",
     status: "ready",
@@ -331,7 +351,8 @@ export const games: Game[] = [
     core: "n64",
     romUrl: "/roms/n64/Mario_kart_Amped_Up_v2.92.z64",
     coverUrl: "/covers/n64/Mario-Kart-64-Amped-Up.jpg",
-    description: "Compite con tus personajes favoritos en divertidas y caóticas carreras utilizando divertidos objetos para llegar en primer lugar.",
+    description:
+      "Compite con tus personajes favoritos en divertidas y caóticas carreras utilizando divertidos objetos para llegar en primer lugar.",
     year: "1996",
     players: "1-4",
     status: "ready",
@@ -339,12 +360,13 @@ export const games: Game[] = [
   {
     slug: "kof-98",
     title: "The King of Fighters '98",
-    system: "Arcade",
+    system: "MAME",
     core: "mame2003",
     romUrl: "/roms/mame/kof98.zip",
     coverUrl: "/covers/mame/kof98.jpg",
     biosUrl: "/roms/mame/neogeo.zip",
-    description: "El aclamado juego de lucha crossover de SNK que reúne a los mejores luchadores de la franquicia en un torneo épico.",
+    description:
+      "El aclamado juego de lucha crossover de SNK que reúne a los mejores luchadores de la franquicia en un torneo épico.",
     year: "1998",
     players: "1-2",
     status: "ready",
@@ -352,15 +374,16 @@ export const games: Game[] = [
   {
     slug: "cadillacs-and-dinosaurs",
     title: "Cadillacs and Dinosaurs",
-    system: "Arcade",
+    system: "MAME",
     core: "mame2003",
     romUrl: "/roms/mame/dino.zip",
     coverUrl: "/covers/mame/dino.jpg",
-    description: "Un clásico y divertido Beat 'em up donde deberás abrirte paso a golpes en un mundo donde humanos y dinosaurios conviven.",
+    description:
+      "Un clásico y divertido Beat 'em up donde deberás abrirte paso a golpes en un mundo donde humanos y dinosaurios conviven.",
     year: "1993",
     players: "1-3",
     status: "ready",
-  }
+  },
 ];
 
 export function getGame(slug: string) {
