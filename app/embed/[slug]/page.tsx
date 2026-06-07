@@ -42,10 +42,12 @@ export default async function EmbedPage({ params }: PageProps) {
     `window.EJS_gameName = ${JSON.stringify(game.title)};`,
     `window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";`,
     game.biosUrl ? `window.EJS_biosUrl = ${JSON.stringify(game.biosUrl)};` : "",
+    game.biosUrl && ["mame", "arcade"].includes(game.core)
+      ? `window.EJS_dontExtractBIOS = true;`
+      : "",
     game.threads ? `window.EJS_threads = true;` : "",
     `window.EJS_startOnLoaded = true;`,
     `window.EJS_color = "#0a0e27";`,
-    `window.EJS_VirtualGamepadSettings = { enabled: true };`,
   ]
     .filter(Boolean)
     .join("\n");

@@ -2,6 +2,18 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  async rewrites() {
+    return [
+      {
+        source: "/neogeo.zip",
+        destination: "/roms/mame/neogeo.zip",
+      },
+      {
+        source: "/home/web_user/retroarch/userdata/system/neogeo.zip",
+        destination: "/roms/mame/neogeo.zip",
+      },
+    ];
+  },
   async headers() {
     return [
       {

@@ -11,7 +11,7 @@ export type EmulatorCore =
   | "psx"
   | "psp"
   | "arcade"
-  | "mame2003"
+  | "mame"
   | "atari2600";
 
 export type GameStatus = "ready" | "missing-rom";
@@ -76,11 +76,11 @@ export const games: Game[] = [
   {
     slug: "metal-slug-2",
     title: "Metal Slug 2",
-    system: "MAME",
+    system: "Arcade",
     core: "arcade",
     romUrl: "/roms/mame/mslug2.zip",
     coverUrl: "/covers/mame/mslug2.jpg",
-    biosUrl: "/roms/mame/neogeo.zip",
+    biosUrl: "/neogeo.zip",
     description:
       "Arcade run and gun de SNK con accion intensa, vehiculos, prisioneros por rescatar y combates cooperativos contra ejercitos y criaturas inesperadas.",
     year: "1998",
@@ -360,11 +360,11 @@ export const games: Game[] = [
   {
     slug: "kof-98",
     title: "The King of Fighters '98",
-    system: "MAME",
-    core: "mame2003",
+    system: "Arcade",
+    core: "arcade",
     romUrl: "/roms/mame/kof98.zip",
     coverUrl: "/covers/mame/kof98.jpg",
-    biosUrl: "/roms/mame/neogeo.zip",
+    biosUrl: "/neogeo.zip",
     description:
       "El aclamado juego de lucha crossover de SNK que reúne a los mejores luchadores de la franquicia en un torneo épico.",
     year: "1998",
@@ -375,7 +375,7 @@ export const games: Game[] = [
     slug: "cadillacs-and-dinosaurs",
     title: "Cadillacs and Dinosaurs",
     system: "MAME",
-    core: "mame2003",
+    core: "mame",
     romUrl: "/roms/mame/dino.zip",
     coverUrl: "/covers/mame/dino.jpg",
     description:
