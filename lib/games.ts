@@ -433,7 +433,7 @@ export const games: Game[] = [
     system: "PlayStation",
     core: "psx",
     romUrl: "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/ps1/Resident-Evil-3.chd",
-    coverUrl: "/covers/ps1/residentevil3.png",
+    coverUrl: "/covers/ps1/residentevil3nemesis.jpg",
     biosUrl: "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/ps1/psx.zip",
     description:
       "Jill Valentine intenta escapar de Raccoon City mientras es perseguida incansablemente por el arma biológica definitiva: Nemesis.",
@@ -447,7 +447,7 @@ export const games: Game[] = [
     system: "PlayStation",
     core: "psx",
     romUrl: "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/ps1/Silent-Hill.chd",
-    coverUrl: "/covers/ps1/silenthill.png",
+    coverUrl: "/covers/ps1/silenthill1.jpg",
     biosUrl: "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/ps1/psx.zip",
     description:
       "Acompaña a Harry Mason en la búsqueda de su hija en el misterioso y perturbador pueblo de Silent Hill, envuelto en una densa niebla y pesadillas.",
@@ -461,7 +461,7 @@ export const games: Game[] = [
     system: "PlayStation",
     core: "psx",
     romUrl: "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/ps1/Castlevania-SotN.chd",
-    coverUrl: "/covers/ps1/castlevania.png",
+    coverUrl: "/covers/ps1/castlevaniasymphonyofthenight.jpg",
     biosUrl: "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/ps1/psx.zip",
     description:
       "Explora el castillo de Drácula como Alucard en esta obra maestra que definió el género Metroidvania con elementos RPG y una banda sonora épica.",
