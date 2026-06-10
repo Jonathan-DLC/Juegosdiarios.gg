@@ -413,6 +413,19 @@ export const games: Game[] = [
     players: "1-4",
     status: "ready",
   },
+  {
+    slug: "house-of-the-dead-2",
+    title: "The House of the Dead 2",
+    system: "Arcade",
+    core: "arcade",
+    romUrl: "/roms/mame/houseofthedead2/hotd2.zip",
+    coverUrl: "/covers/mame/houseofthedead2.jpg",
+    biosUrl: "/hod2bios.zip",
+    description: "Sobrevive a la invasión zombi en este frenético shooter sobre rieles clásico de Sega.",
+    year: "1998",
+    players: "1-2",
+    status: "ready",
+  },
 ];
 
 export function getGame(slug: string) {
