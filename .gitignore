@@ -21,6 +21,9 @@ pnpm-debug.log*
 # vercel
 .vercel
 
+# cloudflare
+.wrangler
+
 # local dev logs
 .dev-logs
 .npm-cache
@@ -45,3 +48,9 @@ public/roms/psp/
 Thumbs.db
 public/roms/mame/ssriders.zip
 public/roms/mame/ga2.zip
+public/roms/mame/punisher.zip
+public/roms/mame/kof2002.zip
+public/roms/mame/mslug.zip
+public/roms/mame/mslug3.zip
+public/roms/mame/mslug4.zip
+public/roms/mame/mslug5.zip
