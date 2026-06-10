@@ -386,6 +386,33 @@ export const games: Game[] = [
     players: "1-3",
     status: "ready",
   },
+  {
+    slug: "golden-axe-revenge-of-death-adder",
+    title: "Golden Axe: The Revenge of Death Adder",
+    system: "Arcade",
+    core: "arcade",
+    romUrl: "/roms/mame/ga2.zip",
+    coverUrl:
+      "/covers/mame/golden-axe-the-revenge-of-death-adder-world-big.png",
+    description:
+      "Secuela del clásico beat 'em up de Sega. Avanza por escenarios épicos con nuevos personajes y habilidades, enfrentando hordas de enemigos y poderosos jefes en este aclamado arcade.",
+    year: "1992",
+    players: "1-4",
+    status: "ready",
+  },
+  {
+    slug: "sunset-riders",
+    title: "Sunset Riders",
+    system: "Arcade",
+    core: "arcade",
+    romUrl: "/roms/mame/ssriders.zip",
+    coverUrl: "/covers/mame/sunset-riders-4-players-ver-eac-big.png",
+    description:
+      "Run and gun de Konami ambientado en el salvaje oeste. Elimina forajidos a todo disparo, rescata rehenes y enfrenta jefes al estilo de los mejores westerns en este clásico de hasta 4 jugadores.",
+    year: "1991",
+    players: "1-4",
+    status: "ready",
+  },
 ];
 
 export function getGame(slug: string) {
