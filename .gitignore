@@ -43,3 +43,5 @@ public/roms/psp/
 # misc
 .DS_Store
 Thumbs.db
+public/roms/mame/ssriders.zip
+public/roms/mame/ga2.zip

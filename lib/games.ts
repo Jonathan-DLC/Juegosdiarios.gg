@@ -391,7 +391,7 @@ export const games: Game[] = [
     title: "Golden Axe: The Revenge of Death Adder",
     system: "Arcade",
     core: "arcade",
-    romUrl: "/roms/mame/ga2.zip",
+    romUrl: "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/mame/ga2.zip",
     coverUrl:
       "/covers/mame/golden-axe-the-revenge-of-death-adder-world-big.png",
     description:
@@ -405,25 +405,12 @@ export const games: Game[] = [
     title: "Sunset Riders",
     system: "Arcade",
     core: "arcade",
-    romUrl: "/roms/mame/ssriders.zip",
+    romUrl: "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/mame/ssriders.zip",
     coverUrl: "/covers/mame/sunset-riders-4-players-ver-eac-big.png",
     description:
       "Run and gun de Konami ambientado en el salvaje oeste. Elimina forajidos a todo disparo, rescata rehenes y enfrenta jefes al estilo de los mejores westerns en este clásico de hasta 4 jugadores.",
     year: "1991",
     players: "1-4",
-    status: "ready",
-  },
-  {
-    slug: "house-of-the-dead-2",
-    title: "The House of the Dead 2",
-    system: "Arcade",
-    core: "arcade",
-    romUrl: "/roms/mame/houseofthedead2/hotd2.zip",
-    coverUrl: "/covers/mame/houseofthedead2.jpg",
-    biosUrl: "/hod2bios.zip",
-    description: "Sobrevive a la invasión zombi en este frenético shooter sobre rieles clásico de Sega.",
-    year: "1998",
-    players: "1-2",
     status: "ready",
   },
 ];
