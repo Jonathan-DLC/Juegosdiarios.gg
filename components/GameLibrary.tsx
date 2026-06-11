@@ -54,17 +54,17 @@ export function GameLibrary({ games }: GameLibraryProps) {
     <main className="min-h-screen">
       {/* Hero Section */}
       <header className="border-b-4 border-[var(--purple)] bg-[var(--surface)] shadow-[0_8px_0_rgba(123,44,191,0.4)]">
-        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex items-center gap-4">
-              <div className="flex size-16 items-center justify-center border-4 border-[var(--cyan)] bg-[var(--bg-darker)] shadow-[4px_4px_0_var(--cyan-deep)] transition-transform duration-200 hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0_var(--cyan-deep)]">
-                <Gamepad2 className="size-8 text-[var(--cyan)]" />
+            <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+              <div className="flex size-10 sm:size-16 shrink-0 items-center justify-center border-4 border-[var(--cyan)] bg-[var(--bg-darker)] shadow-[4px_4px_0_var(--cyan-deep)] transition-transform duration-200 hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0_var(--cyan-deep)]">
+                <Gamepad2 className="size-5 sm:size-8 text-[var(--cyan)]" />
               </div>
-              <div>
-                <h1 className="pixel-font text-3xl leading-none text-[var(--cyan)] sm:text-4xl">
+              <div className="min-w-0">
+                <h1 className="pixel-font text-xl sm:text-3xl lg:text-4xl leading-none text-[var(--cyan)] truncate">
                   Juegosdiarios.gg
                 </h1>
-                <p className="mt-2 text-sm text-[var(--text-secondary)] sm:text-base">
+                <p className="mt-1 sm:mt-2 text-xs sm:text-sm text-[var(--text-secondary)]">
                   Juega juegos retro gratis en tu navegador
                 </p>
               </div>
@@ -156,25 +156,25 @@ function SystemSection({ system, games }: { system: string; games: Game[] }) {
   const colors = SYSTEM_COLORS[system] || SYSTEM_COLORS.default;
 
   return (
-    <section className="mb-12 animate-fade-in">
+    <section className="mb-12 animate-fade-in overflow-hidden">
       {/* System Header - Cartridge Style */}
       <div
-        className="mb-6 inline-flex items-center gap-3 border-4 px-6 py-3 shadow-[6px_6px_0_rgba(0,0,0,0.3)] transition-transform duration-200 hover:translate-x-1 hover:translate-y-1 hover:shadow-[3px_3px_0_rgba(0,0,0,0.3)]"
+        className="mb-6 inline-flex items-center gap-2 sm:gap-3 border-4 px-4 sm:px-6 py-2 sm:py-3 shadow-[6px_6px_0_rgba(0,0,0,0.3)] transition-transform duration-200 hover:translate-x-1 hover:translate-y-1 hover:shadow-[3px_3px_0_rgba(0,0,0,0.3)]"
         style={{
           backgroundColor: colors.bg,
           borderColor: colors.border,
           color: colors.text,
         }}
       >
-        <Gamepad2 className="size-6" />
-        <h2 className="pixel-font text-2xl leading-none">{system}</h2>
-        <span className="ml-2 rounded-full bg-black/30 px-3 py-1 text-sm font-bold">
+        <Gamepad2 className="size-5 sm:size-6" />
+        <h2 className="pixel-font text-xl sm:text-2xl leading-none">{system}</h2>
+        <span className="ml-1 sm:ml-2 rounded-full bg-black/30 px-2 sm:px-3 py-1 text-xs sm:text-sm font-bold">
           {games.length}
         </span>
       </div>
 
       {/* Games Grid */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
         {games.map((game, index) => (
           <GameCard key={game.slug} game={game} index={index} />
         ))}

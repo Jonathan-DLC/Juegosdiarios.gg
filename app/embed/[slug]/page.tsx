@@ -95,11 +95,10 @@ export default async function EmbedPage({ params }: PageProps) {
             <path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
           </svg>
           <p>Gira tu teléfono para jugar</p>
-          <span className="rotate-device-arrow">📱↪️</span>
         </div>
       </div>
 
-      <div className="ejs-stage h-screen w-screen">
+      <div className="ejs-stage">
         <div id="game" />
       </div>
       <script dangerouslySetInnerHTML={{ __html: emulatorConfig }} />
