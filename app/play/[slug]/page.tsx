@@ -1,8 +1,7 @@
 import { ArrowLeft, Gamepad2 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
-import { headers } from "next/headers";
+import { notFound } from "next/navigation";
 import { PlayerFrame } from "@/components/PlayerFrame";
 import { games, getGame } from "@/lib/games";
 
@@ -37,15 +36,6 @@ export default async function PlayPage({ params }: PageProps) {
 
   if (!game) {
     notFound();
-  }
-
-  // Auto-redirect mobile users to fullscreen embed for better performance
-  const headersList = await headers();
-  const userAgent = headersList.get("user-agent") || "";
-  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(userAgent);
-
-  if (isMobile) {
-    redirect(`/embed/${game.slug}`);
   }
 
   const isReady = game.status === "ready";

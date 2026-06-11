@@ -1,8 +1,8 @@
 "use client";
 
-import { ExternalLink, Maximize2, RotateCcw, Smartphone, Upload } from "lucide-react";
+import { ExternalLink, Maximize2, RotateCcw, Upload } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 type PlayerFrameProps = {
   embedUrl: string;
@@ -10,23 +10,6 @@ type PlayerFrameProps = {
   isReady: boolean;
   romUrl: string;
 };
-
-function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(false);
-  useEffect(() => {
-    const check = () => {
-      setIsMobile(
-        window.innerWidth < 768 ||
-          "ontouchstart" in window ||
-          navigator.maxTouchPoints > 0
-      );
-    };
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, []);
-  return isMobile;
-}
 
 export function PlayerFrame({
   embedUrl,
@@ -37,7 +20,6 @@ export function PlayerFrame({
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [frameKey, setFrameKey] = useState(0);
-  const isMobile = useIsMobile();
 
   async function enterFullscreen() {
     try {
@@ -54,10 +36,6 @@ export function PlayerFrame({
     } catch {
       // Fullscreen not supported or denied
     }
-  }
-
-  function openDirectly() {
-    window.location.href = embedUrl;
   }
 
   if (!isReady) {
@@ -115,23 +93,6 @@ export function PlayerFrame({
         </div>
       </div>
 
-      {/* Mobile fullscreen prompt — shown only on mobile before playing */}
-      {isMobile && (
-        <div className="mobile-play-prompt">
-          <button
-            type="button"
-            onClick={openDirectly}
-            className="mobile-play-btn"
-          >
-            <Smartphone aria-hidden className="size-5" />
-            <span>Abrir a pantalla completa</span>
-          </button>
-          <p className="mobile-play-hint">
-            Para la mejor experiencia en móvil, gira tu teléfono a horizontal 📱↪️
-          </p>
-        </div>
-      )}
-
       <iframe
         key={frameKey}
         ref={iframeRef}
@@ -139,7 +100,7 @@ export function PlayerFrame({
         title={gameTitle}
         allow="autoplay; fullscreen; gamepad"
         allowFullScreen
-        className="player-iframe aspect-video min-h-[280px] w-full border-0 bg-black md:min-h-[560px]"
+        className="player-iframe h-[75vh] w-full border-0 bg-black sm:aspect-video sm:h-auto sm:min-h-[560px]"
       />
     </section>
   );
