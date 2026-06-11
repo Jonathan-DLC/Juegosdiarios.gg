@@ -109,9 +109,6 @@ a {
   min-height: 100dvh;
   overflow: hidden;
   background: #050607;
-  /* Prevent pull-to-refresh on mobile */
-  overscroll-behavior: none;
-  touch-action: none;
 }
 
 .ejs-stage,

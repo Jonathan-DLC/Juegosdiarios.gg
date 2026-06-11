@@ -2,7 +2,6 @@ import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { games, getGame } from "@/lib/games";
-import { getVirtualGamepadConfig } from "@/lib/virtualGamepad";
 
 type PageProps = {
   params: Promise<{
@@ -63,9 +62,6 @@ export default async function EmbedPage({ params }: PageProps) {
     );
   }
 
-  // Build the virtual-gamepad config for this core
-  const gamepadConfig = getVirtualGamepadConfig(game.core);
-
   const emulatorConfig = [
     `window.EJS_player = "#game";`,
     `window.EJS_core = ${JSON.stringify(game.core)};`,
@@ -79,12 +75,6 @@ export default async function EmbedPage({ params }: PageProps) {
     game.threads ? `window.EJS_threads = true;` : "",
     `window.EJS_startOnLoaded = true;`,
     `window.EJS_color = "#0a0e27";`,
-    // Force virtual gamepad on touch devices
-    `window.EJS_defaultControls = true;`,
-    // Custom gamepad layout per core
-    gamepadConfig
-      ? `window.EJS_VirtualGamepadSettings = ${JSON.stringify(gamepadConfig)};`
-      : "",
   ]
     .filter(Boolean)
     .join("\n");
