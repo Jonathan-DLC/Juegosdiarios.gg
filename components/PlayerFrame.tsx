@@ -100,7 +100,7 @@ export function PlayerFrame({
         title={gameTitle}
         allow="autoplay; fullscreen; gamepad"
         allowFullScreen
-        className="player-iframe w-full border-0 bg-black portrait:h-[75vh] landscape:aspect-video sm:aspect-video sm:h-auto sm:min-h-[560px]"
+        className="player-iframe aspect-video min-h-[280px] w-full border-0 bg-black md:min-h-[560px]"
       />
     </section>
   );

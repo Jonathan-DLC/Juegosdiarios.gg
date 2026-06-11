@@ -186,13 +186,21 @@ function SystemSection({ system, games }: { system: string; games: Game[] }) {
 function GameCard({ game, index }: { game: Game; index: number }) {
   const isReady = game.status === "ready";
 
+  const handleMobileClick = (e: React.MouseEvent) => {
+    // Detect mobile touch or small screen
+    if (window.innerWidth < 768 || "ontouchstart" in window || navigator.maxTouchPoints > 0) {
+      e.preventDefault();
+      window.location.href = `/embed/${game.slug}`;
+    }
+  };
+
   return (
     <article
       className="group relative overflow-hidden border-4 border-[var(--surface-elevated)] bg-[var(--surface)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--cyan)] hover:shadow-[0_8px_0_var(--cyan-deep),0_8px_20px_rgba(0,245,212,0.3)]"
       style={{ animationDelay: `${index * 50}ms` }}
     >
       {/* Cover Image */}
-      <Link href={`/play/${game.slug}`} className="block">
+      <Link href={`/play/${game.slug}`} onClick={handleMobileClick} className="block">
         <div className="relative aspect-[3/4] overflow-hidden bg-[var(--bg-darker)]">
           <Image
             src={game.coverUrl}

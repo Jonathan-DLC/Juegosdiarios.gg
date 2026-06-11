@@ -1,6 +1,8 @@
 import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { games, getGame } from "@/lib/games";
 
 type PageProps = {
@@ -83,7 +85,18 @@ export default async function EmbedPage({ params }: PageProps) {
     .join("\n");
 
   return (
-    <main className="embed-document">
+    <main className="embed-document relative">
+      {/* Back button for mobile users who land directly on the embed page */}
+      <div className="absolute left-4 top-4 z-[99999]">
+        <Link
+          href="/"
+          className="flex h-10 items-center gap-2 rounded-full border border-white/10 bg-black/50 px-4 text-sm font-medium text-white shadow-lg backdrop-blur-md transition-colors hover:bg-black/70"
+        >
+          <ArrowLeft className="size-4" />
+          Atrás
+        </Link>
+      </div>
+
       <div className="ejs-stage">
         <div id="game" />
       </div>
