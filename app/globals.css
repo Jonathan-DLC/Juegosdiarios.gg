@@ -186,57 +186,7 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-/* ============================================================
-   MOBILE — ROTATE DEVICE OVERLAY
-   Shown in the embed page when the device is in portrait mode.
-   ============================================================ */
 
-.rotate-device-overlay {
-  display: none;
-}
-
-@media screen and (orientation: portrait) and (max-width: 900px) and (hover: none) {
-  .rotate-device-overlay {
-    display: flex;
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    align-items: center;
-    justify-content: center;
-    background: rgba(5, 7, 20, 0.96);
-    backdrop-filter: blur(8px);
-  }
-}
-
-.rotate-device-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  padding: 2rem;
-  text-align: center;
-  color: var(--text-secondary);
-}
-
-.rotate-device-icon {
-  width: 80px;
-  height: 80px;
-  color: var(--cyan);
-  animation: rotate-hint 2s ease-in-out infinite;
-}
-
-@keyframes rotate-hint {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-90deg); }
-  50% { transform: rotate(-90deg); }
-  75% { transform: rotate(0deg); }
-}
-
-.rotate-device-content p {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
 
 /* ============================================================
    MOBILE — FULLSCREEN PLAY PROMPT (inside PlayerFrame)

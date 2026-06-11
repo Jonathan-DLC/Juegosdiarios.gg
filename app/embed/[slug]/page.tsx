@@ -81,23 +81,6 @@ export default async function EmbedPage({ params }: PageProps) {
 
   return (
     <main className="embed-document">
-      {/* Landscape lock overlay for portrait mode on mobile */}
-      <div className="rotate-device-overlay" aria-hidden="true">
-        <div className="rotate-device-content">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            className="rotate-device-icon"
-          >
-            <path d="M4 7v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2Z" />
-            <path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-          </svg>
-          <p>Gira tu teléfono para jugar</p>
-        </div>
-      </div>
-
       <div className="ejs-stage">
         <div id="game" />
       </div>
