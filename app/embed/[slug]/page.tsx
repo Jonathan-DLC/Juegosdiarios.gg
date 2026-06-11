@@ -75,6 +75,9 @@ export default async function EmbedPage({ params }: PageProps) {
     game.threads ? `window.EJS_threads = true;` : "",
     `window.EJS_startOnLoaded = true;`,
     `window.EJS_color = "#0a0e27";`,
+    // Performance optimizations
+    `window.EJS_forceWebGL = true;`,
+    `window.EJS_VSync = false;`,
   ]
     .filter(Boolean)
     .join("\n");
