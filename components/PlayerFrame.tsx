@@ -40,16 +40,16 @@ export function PlayerFrame({
 
   if (!isReady) {
     return (
-      <section className="arcade-frame border border-[color:var(--line)] bg-[color:var(--surface)]">
+      <section className="border border-[var(--surface-elevated)] bg-[var(--surface)]">
         <div className="flex aspect-video min-h-[280px] flex-col items-center justify-center gap-4 p-6 text-center">
-          <div className="flex size-14 items-center justify-center border border-[color:var(--line)] bg-[#0c0e10]">
-            <Upload aria-hidden className="size-7 text-[color:var(--accent-strong)]" />
+          <div className="flex size-14 items-center justify-center border border-[var(--surface-elevated)] bg-[var(--bg-darker)]">
+            <Upload aria-hidden className="size-7 text-[var(--magenta)]" />
           </div>
           <div>
-            <h2 className="display-font text-2xl font-black">ROM pendiente</h2>
-            <p className="mt-2 max-w-xl text-sm text-[color:var(--muted)]">
-              Coloca tu archivo en <span className="font-mono text-[color:var(--foreground)]">{romUrl}</span> y cambia el
-              estado del juego a <span className="font-mono text-[color:var(--foreground)]">ready</span> en el catalogo.
+            <h2 className="pixel-font text-2xl">ROM pendiente</h2>
+            <p className="mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
+              Coloca tu archivo en <span className="font-mono text-[var(--text-primary)]">{romUrl}</span> y cambia el
+              estado del juego a <span className="font-mono text-[var(--text-primary)]">ready</span> en el catalogo.
             </p>
           </div>
         </div>
@@ -58,9 +58,9 @@ export function PlayerFrame({
   }
 
   return (
-    <section className="arcade-frame overflow-hidden border border-[color:var(--line)] bg-black" ref={containerRef}>
+    <section className="overflow-hidden border border-[var(--surface-elevated)] bg-black" ref={containerRef}>
       {/* Toolbar */}
-      <div className="flex items-center justify-between gap-3 border-b border-[color:var(--line)] bg-[color:var(--surface)] px-3 py-2">
+      <div className="flex items-center justify-between gap-3 border-b border-[var(--surface-elevated)] bg-[var(--surface)] px-3 py-2">
         <span className="truncate text-sm font-bold">{gameTitle}</span>
         <div className="flex gap-2">
           <button
@@ -68,7 +68,7 @@ export function PlayerFrame({
             onClick={() => setFrameKey((value) => value + 1)}
             aria-label="Recargar"
             title="Recargar"
-            className="player-toolbar-btn flex size-10 min-h-[44px] min-w-[44px] items-center justify-center border border-[color:var(--line)] text-[color:var(--muted)] transition hover:border-[color:var(--accent)] hover:text-[color:var(--foreground)]"
+            className="player-toolbar-btn flex size-10 min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--surface-elevated)] text-[var(--text-secondary)] transition hover:border-[var(--cyan)] hover:text-[var(--text-primary)]"
           >
             <RotateCcw aria-hidden className="size-4" />
           </button>
@@ -77,7 +77,7 @@ export function PlayerFrame({
             target="_blank"
             aria-label="Abrir"
             title="Abrir"
-            className="player-toolbar-btn flex size-10 min-h-[44px] min-w-[44px] items-center justify-center border border-[color:var(--line)] text-[color:var(--muted)] transition hover:border-[color:var(--accent)] hover:text-[color:var(--foreground)]"
+            className="player-toolbar-btn flex size-10 min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--surface-elevated)] text-[var(--text-secondary)] transition hover:border-[var(--cyan)] hover:text-[var(--text-primary)]"
           >
             <ExternalLink aria-hidden className="size-4" />
           </Link>
@@ -86,7 +86,7 @@ export function PlayerFrame({
             onClick={enterFullscreen}
             aria-label="Pantalla completa"
             title="Pantalla completa"
-            className="player-toolbar-btn flex size-10 min-h-[44px] min-w-[44px] items-center justify-center bg-[color:var(--accent)] text-[#06110f] transition hover:brightness-110"
+            className="player-toolbar-btn flex size-10 min-h-[44px] min-w-[44px] items-center justify-center bg-[var(--cyan)] text-[var(--bg-darker)] transition hover:brightness-110"
           >
             <Maximize2 aria-hidden className="size-4" />
           </button>

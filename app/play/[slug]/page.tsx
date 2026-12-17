@@ -44,10 +44,10 @@ export default async function PlayPage({ params }: PageProps) {
     <main className="min-h-screen">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-3 py-3 sm:gap-5 sm:px-6 sm:py-5 lg:px-8">
         {/* Compact header — collapses further on mobile */}
-        <div className="play-header">
+        <div>
           <Link
             href="/"
-            className="inline-flex h-9 items-center gap-2 border border-[color:var(--line)] px-3 text-xs text-[color:var(--muted)] transition hover:border-[color:var(--accent)] hover:text-[color:var(--foreground)] sm:h-10 sm:text-sm"
+            className="inline-flex h-9 items-center gap-2 border border-[var(--surface-elevated)] px-3 text-xs text-[var(--text-secondary)] transition hover:border-[var(--cyan)] hover:text-[var(--text-primary)] sm:h-10 sm:text-sm"
           >
             <ArrowLeft aria-hidden className="size-3 sm:size-4" />
             <span className="hidden sm:inline">Biblioteca</span>
@@ -55,14 +55,14 @@ export default async function PlayPage({ params }: PageProps) {
           </Link>
 
           <div className="mt-2 flex items-center gap-3 sm:mt-4">
-            <div className="hidden sm:flex size-12 items-center justify-center border border-[color:var(--line)] bg-[color:var(--surface)]">
-              <Gamepad2 aria-hidden className="size-6 text-[color:var(--accent)]" />
+            <div className="hidden sm:flex size-12 items-center justify-center border border-[var(--surface-elevated)] bg-[var(--surface)]">
+              <Gamepad2 aria-hidden className="size-6 text-[var(--cyan)]" />
             </div>
             <div className="min-w-0">
-              <h1 className="display-font text-2xl font-black leading-none sm:text-4xl truncate">
+              <h1 className="pixel-font text-2xl leading-none sm:text-4xl truncate">
                 {game.title}
               </h1>
-              <p className="mt-1 text-xs text-[color:var(--muted)] sm:text-sm">
+              <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
                 {game.system} · {game.year} · {game.players} jugador{game.players !== "1" ? "es" : ""}
               </p>
             </div>
@@ -76,9 +76,9 @@ export default async function PlayPage({ params }: PageProps) {
           romUrl={game.romUrl}
         />
 
-        <article className="border-l-4 border-[color:var(--accent-strong)] bg-[rgba(22,24,20,0.9)] p-3 sm:p-4">
-          <h2 className="display-font text-xl font-black sm:text-2xl">Acerca del juego</h2>
-          <p className="mt-2 text-xs leading-5 text-[color:var(--muted)] sm:text-sm sm:leading-6">
+        <article className="border-l-4 border-[var(--magenta)] bg-[var(--surface)] p-3 sm:p-4">
+          <h2 className="pixel-font text-xl sm:text-2xl">Acerca del juego</h2>
+          <p className="mt-2 text-xs leading-5 text-[var(--text-secondary)] sm:text-sm sm:leading-6">
             {game.description}
           </p>
         </article>
