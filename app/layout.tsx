@@ -1,17 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Silkscreen, DM_Sans } from "next/font/google";
+import { Bungee, Bungee_Shade, Rubik } from "next/font/google";
 import "./globals.css";
 
-const silkscreen = Silkscreen({
+const bungee = Bungee({
   weight: "400",
   subsets: ["latin"],
-  variable: "--font-silkscreen",
+  variable: "--font-bungee",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const bungeeShade = Bungee_Shade({
+  weight: "400",
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-bungee-shade",
+  display: "swap",
+});
+
+const rubik = Rubik({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-body",
   display: "swap",
 });
 
@@ -19,7 +27,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#0a0e27",
+  themeColor: "#283357",
   viewportFit: "cover",
 };
 
@@ -46,7 +54,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${silkscreen.variable} ${dmSans.variable}`}>
+    <html lang="es" className={`${bungee.variable} ${bungeeShade.variable} ${rubik.variable}`}>
       <body>{children}</body>
     </html>
   );

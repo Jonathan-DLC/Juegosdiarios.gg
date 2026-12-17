@@ -1,9 +1,10 @@
-import { ArrowLeft, Gamepad2 } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ControlPanel } from "@/components/ControlPanel";
+import { MarqueeHeader } from "@/components/MarqueeHeader";
 import { PlayerFrame } from "@/components/PlayerFrame";
-import { games, getGame } from "@/lib/games";
+import { formatPlayers, games, getGame } from "@/lib/games";
+import { getSystemStyle } from "@/lib/systems";
 
 type PageProps = {
   params: Promise<{
@@ -39,50 +40,47 @@ export default async function PlayPage({ params }: PageProps) {
   }
 
   const isReady = game.status === "ready";
+  const { color } = getSystemStyle(game.system);
 
   return (
-    <main className="min-h-screen">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-3 py-3 sm:gap-5 sm:px-6 sm:py-5 lg:px-8">
-        {/* Compact header — collapses further on mobile */}
-        <div>
-          <Link
-            href="/"
-            className="inline-flex h-9 items-center gap-2 border border-[var(--surface-elevated)] px-3 text-xs text-[var(--text-secondary)] transition hover:border-[var(--cyan)] hover:text-[var(--text-primary)] sm:h-10 sm:text-sm"
-          >
-            <ArrowLeft aria-hidden className="size-3 sm:size-4" />
-            <span className="hidden sm:inline">Biblioteca</span>
-            <span className="sm:hidden">Atrás</span>
-          </Link>
+    <div className="cabinet">
+      <MarqueeHeader links={[{ href: "/#juegos", label: "Todos los juegos" }]} />
 
-          <div className="mt-2 flex items-center gap-3 sm:mt-4">
-            <div className="hidden sm:flex size-12 items-center justify-center border border-[var(--surface-elevated)] bg-[var(--surface)]">
-              <Gamepad2 aria-hidden className="size-6 text-[var(--cyan)]" />
-            </div>
-            <div className="min-w-0">
-              <h1 className="pixel-font text-2xl leading-none sm:text-4xl truncate">
-                {game.title}
-              </h1>
-              <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
-                {game.system} · {game.year} · {game.players} jugador{game.players !== "1" ? "es" : ""}
-              </p>
-            </div>
+      <main className="mx-auto flex max-w-[1240px] flex-col gap-8 px-3 pt-8 pb-16 sm:px-8 sm:pt-12">
+        <div className="flex flex-wrap items-end justify-between gap-4 px-2 sm:px-0">
+          <div className="min-w-0">
+            <span
+              className="font-marquee inline-block px-3 py-1.5 text-sm text-[var(--cabinet-deep)]"
+              style={{ backgroundColor: color }}
+            >
+              {game.system}
+            </span>
+            <h1 className="font-marquee mt-3 mb-0 text-4xl leading-[0.95] sm:text-6xl">{game.title}</h1>
+            <p className="mt-3 mb-0 text-lg text-[var(--muted)]">
+              {game.year}, para {formatPlayers(game.players)}
+            </p>
           </div>
         </div>
 
-        <PlayerFrame
-          embedUrl={`/embed/${game.slug}`}
-          gameTitle={game.title}
-          isReady={isReady}
-          romUrl={game.romUrl}
-        />
+        <div>
+          <div className="rounded-t-[18px] bg-[var(--cabinet-deep)] p-2 shadow-[inset_0_0_0_4px_var(--bezel)] sm:p-5">
+            <PlayerFrame
+              embedUrl={`/embed/${game.slug}`}
+              gameTitle={game.title}
+              isReady={isReady}
+              romUrl={game.romUrl}
+            />
+          </div>
+          <ControlPanel />
+        </div>
 
-        <article className="border-l-4 border-[var(--magenta)] bg-[var(--surface)] p-3 sm:p-4">
-          <h2 className="pixel-font text-xl sm:text-2xl">Acerca del juego</h2>
-          <p className="mt-2 text-xs leading-5 text-[var(--text-secondary)] sm:text-sm sm:leading-6">
+        <article className="border-t-[6px] border-[var(--marquee)] bg-[var(--cabinet-deep)] p-5 sm:p-6">
+          <h2 className="font-marquee m-0 text-2xl text-[var(--marquee)]">Sobre el juego</h2>
+          <p className="mt-3 mb-0 max-w-[60ch] text-base leading-relaxed text-[var(--muted)] sm:text-lg">
             {game.description}
           </p>
         </article>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }

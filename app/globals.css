@@ -1,30 +1,22 @@
 @import "tailwindcss";
 
+/* ============================================================
+   Mueble arcade: paleta y tipografía
+   ============================================================ */
+
 :root {
-  --bg-dark: #0a0e27;
-  --bg-darker: #050714;
-  --surface: #1a1f3a;
-  --surface-elevated: #252b4a;
-  
-  --text-primary: #f0f4ff;
-  --text-secondary: #a8b2d1;
-  --text-muted: #6b7a99;
-  
-  --blue-electric: #2E7EFF;
-  --blue-deep: #1A5FDD;
-  --magenta: #FF2E63;
-  --magenta-deep: #C73866;
-  --purple: #9D4EDD;
-  --purple-deep: #7B2CBF;
-  --yellow: #FFD60A;
-  --yellow-deep: #FFC300;
-  --cyan: #00F5D4;
-  --cyan-deep: #00BBF9;
-  
-  --nes-red: #E32636;
-  --snes-purple: #7B2CBF;
-  --gba-blue: #2E7EFF;
-  --genesis-teal: #00BBF9;
+  --cabinet: #283357; /* laterales del mueble */
+  --cabinet-deep: #19213c; /* fondo de pantalla y secciones */
+  --panel: #394d82; /* panel de control */
+  --panel-edge: #4f66a5;
+  --bezel: #394573;
+  --marquee: #ddb23c; /* marquesina iluminada */
+  --marquee-light: #ebd78e;
+  --molding: #bb3f3a; /* moldura roja (T-molding) */
+  --molding-deep: #782723;
+  --logo: #94322e; /* rojo del logo sobre la marquesina */
+  --cream: #f7f1e2; /* texto principal */
+  --muted: #dfe1ec; /* texto secundario */
 }
 
 * {
@@ -32,57 +24,16 @@
 }
 
 html {
-  background: var(--bg-darker);
+  background: var(--cabinet);
 }
 
 body {
   min-height: 100vh;
   margin: 0;
-  background: 
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      rgba(46, 126, 255, 0.03) 2px,
-      rgba(46, 126, 255, 0.03) 4px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent,
-      transparent 2px,
-      rgba(157, 78, 221, 0.03) 2px,
-      rgba(157, 78, 221, 0.03) 4px
-    ),
-    radial-gradient(
-      circle at 20% 50%,
-      rgba(157, 78, 221, 0.15) 0%,
-      transparent 50%
-    ),
-    radial-gradient(
-      circle at 80% 80%,
-      rgba(255, 46, 99, 0.1) 0%,
-      transparent 50%
-    ),
-    radial-gradient(
-      circle at 50% 0%,
-      rgba(46, 126, 255, 0.12) 0%,
-      transparent 60%
-    ),
-    var(--bg-dark);
-  background-attachment: fixed;
-  color: var(--text-primary);
-  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
-  line-height: 1.6;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  background: var(--cabinet);
+  color: var(--cream);
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
 }
 
 button,
@@ -96,10 +47,90 @@ a {
   text-decoration: none;
 }
 
-.pixel-font {
-  font-family: var(--font-silkscreen), monospace;
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--marquee);
+  outline-offset: 4px;
+}
+
+.font-marquee {
+  font-family: var(--font-bungee), system-ui, sans-serif;
   font-weight: 400;
-  letter-spacing: 0.02em;
+}
+
+.font-marquee-shade {
+  font-family: var(--font-bungee-shade), var(--font-bungee), system-ui, sans-serif;
+  font-weight: 400;
+}
+
+/* Molduras rojas a los lados del mueble */
+.cabinet {
+  min-height: 100vh;
+  border-inline: 14px solid var(--molding);
+}
+
+@media (max-width: 640px) {
+  .cabinet {
+    border-inline-width: 6px;
+  }
+}
+
+/* Marquesina con luz que respira */
+.marquee-glow {
+  box-shadow: 0 0 40px 8px rgba(221, 178, 60, 0.45);
+  animation: marquee-glow 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes marquee-glow {
+  from {
+    box-shadow: 0 0 30px 4px rgba(221, 178, 60, 0.35);
+  }
+  to {
+    box-shadow: 0 0 60px 14px rgba(221, 178, 60, 0.6);
+  }
+}
+
+/* Pantalla CRT: esquinas curvas, scanlines y viñeta */
+.crt {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px / 22px;
+  background: #000;
+}
+
+.crt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+/* Tarjeta de juego con minimarquesina */
+.game-card {
+  display: block;
+  background: var(--cabinet-deep);
+  border: 3px solid var(--cabinet-deep);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.game-card:hover,
+.game-card:focus-visible {
+  border-color: var(--marquee);
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* ===== EMBED PAGE — EMULATOR DISPLAY ===== */
@@ -131,78 +162,15 @@ a {
   touch-action: manipulation;
 }
 
-/* ===== PIXEL BORDER ===== */
-
-.pixel-border {
-  border: 3px solid;
-  box-shadow: 
-    0 0 0 1px rgba(0, 0, 0, 0.8),
-    0 4px 0 0 rgba(0, 0, 0, 0.4);
-}
-
-/* ===== SCANLINE OVERLAY ===== */
-
-.scanline {
-  position: relative;
-}
-
-.scanline::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(0, 0, 0, 0.15) 0px,
-    transparent 1px,
-    transparent 2px,
-    rgba(0, 0, 0, 0.15) 3px
-  );
-  pointer-events: none;
-}
-
-/* ===== ANIMATIONS ===== */
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in {
-  animation: fade-in 0.4s ease-out forwards;
-}
-
-/* ===== UTILITIES ===== */
-
-.border-3 {
-  border-width: 3px;
-  border-style: solid;
-}
-
-input:focus,
-button:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 2px;
-}
-
-
-
-
-
-/* ============================================================
-   MOBILE — TOOLBAR BUTTONS (touch-friendly sizing)
-   ============================================================ */
-
 @media (hover: none) and (pointer: coarse) {
   .player-toolbar-btn {
     min-width: 44px;
     min-height: 44px;
+  }
+
+  /* En pantallas táctiles se juega con los controles en pantalla del emulador */
+  .keyboard-only {
+    display: none;
   }
 }
 
@@ -213,38 +181,5 @@ a:focus-visible {
     padding-right: env(safe-area-inset-right);
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
-  }
-}
-
-/* ============================================================
-   MOBILE — HOME PAGE OVERFLOW FIXES
-   ============================================================ */
-
-@media (max-width: 640px) {
-  /* Prevent header content from overflowing on small screens */
-  header .flex.items-center.gap-4 {
-    min-width: 0;
-  }
-
-  header h1 {
-    font-size: 1.5rem !important;
-    word-break: break-word;
-  }
-
-  /* Tighter padding on very small screens */
-  header > div {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-
-  /* Ensure game grid doesn't overflow */
-  .grid {
-    padding: 0;
-  }
-
-  /* Make stat badges more compact */
-  .border-3 {
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
   }
 }
