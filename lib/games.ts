@@ -558,6 +558,15 @@ export function getGame(slug: string) {
   return games.find((game) => game.slug === slug);
 }
 
+/** "1" → "1 jugador", "1-2" → "1 o 2 jugadores", "1-4" → "1 a 4 jugadores". */
+export function formatPlayers(players: string) {
+  if (players === "1") return "1 jugador";
+  const [min, max] = players.split("-");
+  if (!max) return `${players} jugadores`;
+  const joiner = Number(max) - Number(min) === 1 ? "o" : "a";
+  return `${min} ${joiner} ${max} jugadores`;
+}
+
 export function getSystems() {
   return Array.from(new Set(games.map((game) => game.system)));
 }

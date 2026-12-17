@@ -11,6 +11,9 @@ type PlayerFrameProps = {
   romUrl: string;
 };
 
+const toolbarButton =
+  "player-toolbar-btn flex size-11 items-center justify-center border-[3px] border-[var(--bezel)] text-[var(--muted)] transition-colors hover:border-[var(--marquee)] hover:text-[var(--cream)]";
+
 export function PlayerFrame({
   embedUrl,
   gameTitle,
@@ -40,44 +43,41 @@ export function PlayerFrame({
 
   if (!isReady) {
     return (
-      <section className="border border-[var(--surface-elevated)] bg-[var(--surface)]">
-        <div className="flex aspect-video min-h-[280px] flex-col items-center justify-center gap-4 p-6 text-center">
-          <div className="flex size-14 items-center justify-center border border-[var(--surface-elevated)] bg-[var(--bg-darker)]">
-            <Upload aria-hidden className="size-7 text-[var(--magenta)]" />
-          </div>
-          <div>
-            <h2 className="pixel-font text-2xl">ROM pendiente</h2>
-            <p className="mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
-              Coloca tu archivo en <span className="font-mono text-[var(--text-primary)]">{romUrl}</span> y cambia el
-              estado del juego a <span className="font-mono text-[var(--text-primary)]">ready</span> en el catalogo.
-            </p>
-          </div>
+      <section className="crt flex aspect-video min-h-[280px] flex-col items-center justify-center gap-4 p-6 text-center">
+        <Upload aria-hidden className="size-9 text-[var(--marquee)]" />
+        <div className="relative z-10">
+          <h2 className="font-marquee m-0 text-2xl">ROM pendiente</h2>
+          <p className="mx-auto mt-2 mb-0 max-w-xl text-sm text-[var(--muted)]">
+            Coloca el archivo en <span className="font-mono text-[var(--cream)]">{romUrl}</span> y cambia el
+            estado del juego a <span className="font-mono text-[var(--cream)]">ready</span> en el catálogo.
+          </p>
         </div>
       </section>
     );
   }
 
   return (
-    <section className="overflow-hidden border border-[var(--surface-elevated)] bg-black" ref={containerRef}>
-      {/* Toolbar */}
-      <div className="flex items-center justify-between gap-3 border-b border-[var(--surface-elevated)] bg-[var(--surface)] px-3 py-2">
-        <span className="truncate text-sm font-bold">{gameTitle}</span>
+    <section ref={containerRef} className="overflow-hidden rounded-[14px] bg-black">
+      <div className="flex items-center justify-between gap-3 bg-[var(--cabinet-deep)] px-1 pb-3 sm:px-0">
+        <span className="truncate text-sm font-semibold text-[var(--muted)]">
+          Pulsa Enter para empezar
+        </span>
         <div className="flex gap-2">
           <button
             type="button"
             onClick={() => setFrameKey((value) => value + 1)}
-            aria-label="Recargar"
-            title="Recargar"
-            className="player-toolbar-btn flex size-10 min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--surface-elevated)] text-[var(--text-secondary)] transition hover:border-[var(--cyan)] hover:text-[var(--text-primary)]"
+            aria-label="Reiniciar el juego"
+            title="Reiniciar el juego"
+            className={toolbarButton}
           >
             <RotateCcw aria-hidden className="size-4" />
           </button>
           <Link
             href={embedUrl}
             target="_blank"
-            aria-label="Abrir"
-            title="Abrir"
-            className="player-toolbar-btn flex size-10 min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--surface-elevated)] text-[var(--text-secondary)] transition hover:border-[var(--cyan)] hover:text-[var(--text-primary)]"
+            aria-label="Abrir en una pestaña nueva"
+            title="Abrir en una pestaña nueva"
+            className={toolbarButton}
           >
             <ExternalLink aria-hidden className="size-4" />
           </Link>
@@ -86,7 +86,7 @@ export function PlayerFrame({
             onClick={enterFullscreen}
             aria-label="Pantalla completa"
             title="Pantalla completa"
-            className="player-toolbar-btn flex size-10 min-h-[44px] min-w-[44px] items-center justify-center bg-[var(--cyan)] text-[var(--bg-darker)] transition hover:brightness-110"
+            className="player-toolbar-btn flex size-11 items-center justify-center bg-[var(--marquee)] text-[var(--cabinet-deep)] transition hover:brightness-110"
           >
             <Maximize2 aria-hidden className="size-4" />
           </button>
@@ -100,7 +100,7 @@ export function PlayerFrame({
         title={gameTitle}
         allow="autoplay; fullscreen; gamepad"
         allowFullScreen
-        className="player-iframe aspect-video min-h-[280px] w-full border-0 bg-black md:min-h-[560px]"
+        className="player-iframe block aspect-video min-h-[280px] w-full rounded-[14px] border-0 bg-black md:min-h-[560px]"
       />
     </section>
   );

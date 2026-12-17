@@ -56,7 +56,7 @@ export default async function EmbedPage({ params }: PageProps) {
       <main className="embed-document flex min-h-screen items-center justify-center p-6 text-center">
         <div>
           <h1 className="text-xl font-bold">ROM pendiente</h1>
-          <p className="mt-2 max-w-lg text-sm text-[var(--text-secondary)]">
+          <p className="mt-2 max-w-lg text-sm text-[var(--muted)]">
             Este juego todavia no esta marcado como listo en el catalogo.
           </p>
         </div>
@@ -77,7 +77,7 @@ export default async function EmbedPage({ params }: PageProps) {
       : "",
     game.threads ? `window.EJS_threads = true;` : "",
     `window.EJS_startOnLoaded = true;`,
-    `window.EJS_color = "#0a0e27";`,
+    `window.EJS_color = "#394D82";`,
   ]
     .filter(Boolean)
     .join("\n");
