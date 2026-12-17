@@ -56,7 +56,7 @@ export default async function EmbedPage({ params }: PageProps) {
       <main className="embed-document flex min-h-screen items-center justify-center p-6 text-center">
         <div>
           <h1 className="text-xl font-bold">ROM pendiente</h1>
-          <p className="mt-2 max-w-lg text-sm text-[color:var(--muted)]">
+          <p className="mt-2 max-w-lg text-sm text-[var(--text-secondary)]">
             Este juego todavia no esta marcado como listo en el catalogo.
           </p>
         </div>
@@ -65,6 +65,7 @@ export default async function EmbedPage({ params }: PageProps) {
   }
 
   const emulatorConfig = [
+    `if (window.self !== window.top) document.documentElement.classList.add("in-frame");`,
     `window.EJS_player = "#game";`,
     `window.EJS_core = ${JSON.stringify(game.core)};`,
     `window.EJS_gameUrl = ${JSON.stringify(game.romUrl)};`,
@@ -84,7 +85,8 @@ export default async function EmbedPage({ params }: PageProps) {
   return (
     <main className="embed-document relative">
       {/* Back button for mobile users who land directly on the embed page */}
-      <div className="absolute left-4 top-4 z-[99999]">
+      {/* (hidden when framed inside /play, which already has its own back link) */}
+      <div className="embed-back absolute left-4 top-4 z-[99999]">
         <Link
           href="/"
           className="flex h-10 items-center gap-2 rounded-full border border-white/10 bg-black/50 px-4 text-sm font-medium text-white shadow-lg backdrop-blur-md transition-colors hover:bg-black/70"

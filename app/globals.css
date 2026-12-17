@@ -121,6 +121,10 @@ a {
   height: 100%;
 }
 
+.in-frame .embed-back {
+  display: none;
+}
+
 /* ===== PLAYER IFRAME ===== */
 
 .player-iframe {
@@ -199,18 +203,6 @@ a:focus-visible {
   .player-toolbar-btn {
     min-width: 44px;
     min-height: 44px;
-  }
-}
-
-/* ============================================================
-   MOBILE — GAME LIBRARY ADJUSTMENTS
-   ============================================================ */
-
-@media (max-width: 480px) {
-  /* Single column on very small phones */
-  .grid.sm\:grid-cols-2 {
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
   }
 }
 

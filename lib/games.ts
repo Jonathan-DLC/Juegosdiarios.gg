@@ -38,7 +38,7 @@ export const games: Game[] = [
     title: "Contra",
     system: "NES",
     core: "nes",
-    romUrl: "/roms/nes/Contra%20%28USA%29.nes",
+    romUrl: "/roms/nes/Contra%20(USA).nes",
     coverUrl: "/covers/nes/Contra.jpg",
     description:
       "Accion run and gun para uno o dos jugadores. Avanza por bases enemigas, selvas y fortalezas alienigenas con disparos rapidos y reflejos precisos.",
@@ -204,7 +204,7 @@ export const games: Game[] = [
     system: "SNES",
     core: "snes",
     romUrl:
-      "/roms/snes/Super%20Bomberman%205%20%28Japan%29%20%5BT-En%20by%20Psyklax%20Beta%5D%20%5BAdd%20by%20Svambo%20v1.0%5D%20%5Bi%5D.sfc",
+      "/roms/snes/Super%20Bomberman%205%20(Japan)%20%5BT-En%20by%20Psyklax%20Beta%5D%20%5BAdd%20by%20Svambo%20v1.0%5D%20%5Bi%5D.sfc",
     coverUrl: "/covers/snes/bomberman_5.jpg",
     description:
       "La explosiva quinta entrega de Bomberman con una gran variedad de escenarios, power-ups locos y la posibilidad de montar criaturas en frenéticas batallas multijugador.",
@@ -256,7 +256,7 @@ export const games: Game[] = [
     title: "Zombies Ate My Neighbors",
     system: "SNES",
     core: "snes",
-    romUrl: "/roms/snes/Zombies%20Ate%20My%20Neighbors%20%28USA%29.sfc",
+    romUrl: "/roms/snes/Zombies%20Ate%20My%20Neighbors%20(USA).sfc",
     coverUrl: "/covers/snes/zombies_ate_my_neighbors.jpg",
     description:
       "Salva a tus vecinos de una masiva invasión de zombis y monstruos de película clase B, utilizando un arsenal estrafalario en compañía de un amigo.",
@@ -269,7 +269,7 @@ export const games: Game[] = [
     title: "Wario Land 4",
     system: "Game Boy Advance",
     core: "gba",
-    romUrl: "/roms/gba/0169%20-%20Wario%20Land%204%20%28E%29%28Mode7%29.gba",
+    romUrl: "/roms/gba/0169%20-%20Wario%20Land%204%20(E)(Mode7).gba",
     coverUrl: "/covers/gba/warioland4.jpg",
     description:
       "Únete a Wario en una emocionante búsqueda por el tesoro dentro de una pirámide legendaria. Resuelve puzzles, vence jefes y escapa antes de que el tiempo se agote.",
@@ -283,7 +283,7 @@ export const games: Game[] = [
     system: "Game Boy Advance",
     core: "gba",
     romUrl:
-      "/roms/gba/1758%20-%20The%20Legend%20of%20Zelda%20-%20The%20Minish%20Cap%20%28E%29%28Independent%29.gba",
+      "/roms/gba/1758%20-%20The%20Legend%20of%20Zelda%20-%20The%20Minish%20Cap%20(E)(Independent).gba",
     coverUrl: "/covers/gba/zelda.jpg",
     description:
       "Explora Hyrule encogiendo tu tamaño gracias a un gorro mágico parlante llamado Ezlo, y descubre el mundo oculto de los Minish.",
@@ -297,7 +297,7 @@ export const games: Game[] = [
     system: "Nintendo DS",
     core: "nds",
     romUrl:
-      "/roms/nds/0105%20-%20Castlevania%20-%20Dawn%20of%20Sorrow%20%28Europe%29%20%28En%2CFr%2CDe%2CEs%2CIt%29.nds",
+      "/roms/nds/0105%20-%20Castlevania%20-%20Dawn%20of%20Sorrow%20(Europe)%20(En%2CFr%2CDe%2CEs%2CIt).nds",
     coverUrl: "/covers/nds/Castlevania+-+Dawn+of+Sorrow.jpg",
     description:
       "Un año después de Aria of Sorrow, Soma Cruz debe infiltrarse en el culto de un nuevo antagonista para evitar la resurrección de Drácula, utilizando su poder de absorber almas.",
@@ -311,7 +311,7 @@ export const games: Game[] = [
     system: "Nintendo DS",
     core: "nds",
     romUrl:
-      "/roms/nds/0479%20-%20New%20Super%20Mario%20Bros.%20%28Europe%29%20%28En%2CFr%2CDe%2CEs%2CIt%29.nds",
+      "/roms/nds/0479%20-%20New%20Super%20Mario%20Bros.%20(Europe)%20(En%2CFr%2CDe%2CEs%2CIt).nds",
     coverUrl: "/covers/nds/New+Super+Mario+Bros.jpg",
     description:
       "El clásico juego de plataformas 2D de Mario renovado con gráficos 3D. Encuentra la MegaChampiñón, explora 8 mundos con secretos y salva a Peach de Bowser Jr.",
@@ -376,7 +376,7 @@ export const games: Game[] = [
   {
     slug: "cadillacs-and-dinosaurs",
     title: "Cadillacs and Dinosaurs",
-    system: "MAME",
+    system: "Arcade",
     core: "mame",
     romUrl: "https://pub-d5560971e9b0462a9d7ae6baa8897719.r2.dev/mame/dino.zip",
     coverUrl: "/covers/mame/dino.jpg",

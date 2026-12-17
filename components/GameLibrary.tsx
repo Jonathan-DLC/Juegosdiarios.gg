@@ -15,6 +15,10 @@ const SYSTEM_COLORS: Record<string, { bg: string; border: string; text: string }
   SNES: { bg: "#9D4EDD", border: "#7B2CBF", text: "#FFF" },
   "Game Boy Advance": { bg: "#2E7EFF", border: "#1A5FDD", text: "#FFF" },
   Genesis: { bg: "#00BBF9", border: "#0090C1", text: "#FFF" },
+  Arcade: { bg: "#FFD60A", border: "#FFC300", text: "#0A0E27" },
+  PlayStation: { bg: "#5A6B8C", border: "#3F4D69", text: "#FFF" },
+  "Nintendo 64": { bg: "#1F9D55", border: "#167A41", text: "#FFF" },
+  "Nintendo DS": { bg: "#FF7A1A", border: "#D35F0A", text: "#0A0E27" },
   default: { bg: "#FF2E63", border: "#C73866", text: "#FFF" },
 };
 
@@ -187,8 +191,12 @@ function GameCard({ game, index }: { game: Game; index: number }) {
   const isReady = game.status === "ready";
 
   const handleMobileClick = (e: React.MouseEvent) => {
-    // Detect mobile touch or small screen
-    if (window.innerWidth < 768 || "ontouchstart" in window || navigator.maxTouchPoints > 0) {
+    // Phones and tablets go straight to the fullscreen embed. Touchscreen
+    // laptops (fine pointer + hover) keep the normal /play page.
+    const isMobile = window.matchMedia(
+      "(max-width: 767px), (hover: none) and (pointer: coarse)",
+    ).matches;
+    if (isMobile) {
       e.preventDefault();
       window.location.href = `/embed/${game.slug}`;
     }

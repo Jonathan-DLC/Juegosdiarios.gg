@@ -4,14 +4,19 @@ Aplicacion web personal para organizar y jugar una biblioteca retro en el navega
 
 ## Estado actual
 
-Juegos configurados:
+El catalogo vive en `lib/games.ts` y tiene 38 juegos:
 
-- Contra - NES
-- Donkey Kong Country 3 - SNES
-- Dragon Ball Advanced Adventure - Game Boy Advance
-- Metal Slug 2 - MAME
+| Sistema | Juegos |
+| --- | --- |
+| Arcade (MAME / FBNeo) | 11 |
+| SNES | 9 |
+| PlayStation | 7 |
+| NES | 3 |
+| Game Boy Advance | 3 |
+| Nintendo 64 | 3 |
+| Nintendo DS | 2 |
 
-Cada juego usa una ROM local dentro de `public/roms/` y una caratula local dentro de `public/covers/`.
+Las ROMs pequenas estan en `public/roms/` y las caratulas en `public/covers/`. Las ROMs pesadas (arcade, PS1, PSP) se sirven desde Cloudflare R2 y estan excluidas del repo en `.gitignore`.
 
 ## Stack
 
