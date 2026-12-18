@@ -14,7 +14,7 @@ const SYSTEM_STYLES: Record<string, SystemStyle> = {
   "Nintendo DS": { short: "DS", color: "#ECB1CF" },
 };
 
-const FALLBACK: SystemStyle = { short: "", color: "#F7F1E2" };
+const FALLBACK: SystemStyle = { short: "", color: "#EEE9DD" };
 
 export function getSystemStyle(system: string): SystemStyle {
   return SYSTEM_STYLES[system] ?? { ...FALLBACK, short: system };

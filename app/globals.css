@@ -1,22 +1,26 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Mueble arcade: paleta y tipografía
+   La marquesina del juego: paleta y tipografía
+   El color de cada portada lo pone la carátula del juego del día;
+   el resto de la interfaz se mantiene en azules apagados.
    ============================================================ */
 
 :root {
-  --cabinet: #283357; /* laterales del mueble */
-  --cabinet-deep: #19213c; /* fondo de pantalla y secciones */
-  --panel: #394d82; /* panel de control */
-  --panel-edge: #4f66a5;
-  --bezel: #394573;
-  --marquee: #ddb23c; /* marquesina iluminada */
-  --marquee-light: #ebd78e;
-  --molding: #bb3f3a; /* moldura roja (T-molding) */
-  --molding-deep: #782723;
-  --logo: #94322e; /* rojo del logo sobre la marquesina */
-  --cream: #f7f1e2; /* texto principal */
-  --muted: #dfe1ec; /* texto secundario */
+  --bg: #141a2e; /* fondo de la sala */
+  --bg-deep: #0d1222; /* marco de las pantallas */
+  --surface: #1e2640; /* campos, pastillas, paneles */
+  --line: #263052;
+  --line-strong: #3a4670;
+  --title: #fbf6ea; /* titulares */
+  --text: #eee9dd; /* texto principal */
+  --text-soft: #c9cedd; /* párrafos largos */
+  --muted: #a9b0c7; /* texto secundario */
+  --glow: #e0b45e; /* luz cálida de la marquesina */
+  --glow-light: #efcb86;
+  --cta: #b8473f; /* botón de jugar */
+  --cta-deep: #742a25;
+  --focus: #9aa9d6; /* foco de teclado: azul acero, discreto pero visible */
 }
 
 * {
@@ -24,14 +28,14 @@
 }
 
 html {
-  background: var(--cabinet);
+  background: var(--bg);
 }
 
 body {
   min-height: 100vh;
   margin: 0;
-  background: var(--cabinet);
-  color: var(--cream);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-body), system-ui, -apple-system, sans-serif;
   line-height: 1.5;
 }
@@ -47,11 +51,16 @@ a {
   text-decoration: none;
 }
 
-a:focus-visible,
-button:focus-visible,
-input:focus-visible {
-  outline: 3px solid var(--marquee);
-  outline-offset: 4px;
+/* En la capa base para que una utilidad (outline-none) pueda anularlo
+   cuando el contenedor ya muestra el foco, como en el buscador. */
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
 }
 
 .font-marquee {
@@ -59,43 +68,11 @@ input:focus-visible {
   font-weight: 400;
 }
 
-.font-marquee-shade {
-  font-family: var(--font-bungee-shade), var(--font-bungee), system-ui, sans-serif;
-  font-weight: 400;
-}
-
-/* Molduras rojas a los lados del mueble */
-.cabinet {
-  min-height: 100vh;
-  border-inline: 14px solid var(--molding);
-}
-
-@media (max-width: 640px) {
-  .cabinet {
-    border-inline-width: 6px;
-  }
-}
-
-/* Marquesina con luz que respira */
-.marquee-glow {
-  box-shadow: 0 0 40px 8px rgba(221, 178, 60, 0.45);
-  animation: marquee-glow 2.4s ease-in-out infinite alternate;
-}
-
-@keyframes marquee-glow {
-  from {
-    box-shadow: 0 0 30px 4px rgba(221, 178, 60, 0.35);
-  }
-  to {
-    box-shadow: 0 0 60px 14px rgba(221, 178, 60, 0.6);
-  }
-}
-
 /* Pantalla CRT: esquinas curvas, scanlines y viñeta */
 .crt {
   position: relative;
   overflow: hidden;
-  border-radius: 28px / 22px;
+  border-radius: 26px / 20px;
   background: #000;
 }
 
@@ -105,22 +82,31 @@ input:focus-visible {
   inset: 0;
   pointer-events: none;
   background:
-    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px),
-    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.6) 100%);
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.25) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.55) 100%);
 }
 
-/* Tarjeta de juego con minimarquesina */
-.game-card {
+/* Máquina de la sala: se levanta un poco y su luz se enciende más */
+.machine {
   display: block;
-  background: var(--cabinet-deep);
-  border: 3px solid var(--cabinet-deep);
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition: transform 0.18s ease;
 }
 
-.game-card:hover,
-.game-card:focus-visible {
-  border-color: var(--marquee);
+.machine:hover,
+.machine:focus-visible {
   transform: translateY(-4px);
+}
+
+/* --light lo pone cada máquina con el color de su sistema */
+.machine-light {
+  background: var(--light);
+  box-shadow: 0 0 16px 1px color-mix(in srgb, var(--light) 35%, transparent);
+  transition: box-shadow 0.18s ease;
+}
+
+.machine:hover .machine-light,
+.machine:focus-visible .machine-light {
+  box-shadow: 0 0 26px 4px color-mix(in srgb, var(--light) 60%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

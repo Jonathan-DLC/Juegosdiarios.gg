@@ -9,16 +9,19 @@ type PlayerFrameProps = {
   gameTitle: string;
   isReady: boolean;
   romUrl: string;
+  /** Qué pulsar para arrancar: en arcade hay que meter moneda primero. */
+  startHint?: string;
 };
 
 const toolbarButton =
-  "player-toolbar-btn flex size-11 items-center justify-center border-[3px] border-[var(--bezel)] text-[var(--muted)] transition-colors hover:border-[var(--marquee)] hover:text-[var(--cream)]";
+  "player-toolbar-btn flex size-11 items-center justify-center rounded-lg border border-[var(--line-strong)] text-[var(--muted)] transition-colors hover:border-[var(--glow)] hover:text-[var(--text)]";
 
 export function PlayerFrame({
   embedUrl,
   gameTitle,
   isReady,
   romUrl,
+  startHint = "Pulsa Enter para empezar",
 }: PlayerFrameProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -44,12 +47,12 @@ export function PlayerFrame({
   if (!isReady) {
     return (
       <section className="crt flex aspect-video min-h-[280px] flex-col items-center justify-center gap-4 p-6 text-center">
-        <Upload aria-hidden className="size-9 text-[var(--marquee)]" />
+        <Upload aria-hidden className="size-9 text-[var(--glow)]" />
         <div className="relative z-10">
           <h2 className="font-marquee m-0 text-2xl">ROM pendiente</h2>
           <p className="mx-auto mt-2 mb-0 max-w-xl text-sm text-[var(--muted)]">
-            Coloca el archivo en <span className="font-mono text-[var(--cream)]">{romUrl}</span> y cambia el
-            estado del juego a <span className="font-mono text-[var(--cream)]">ready</span> en el catálogo.
+            Coloca el archivo en <span className="font-mono text-[var(--text)]">{romUrl}</span> y cambia el
+            estado del juego a <span className="font-mono text-[var(--text)]">ready</span> en el catálogo.
           </p>
         </div>
       </section>
@@ -58,9 +61,9 @@ export function PlayerFrame({
 
   return (
     <section ref={containerRef} className="overflow-hidden rounded-[14px] bg-black">
-      <div className="flex items-center justify-between gap-3 bg-[var(--cabinet-deep)] px-1 pb-3 sm:px-0">
+      <div className="flex items-center justify-between gap-3 bg-[var(--bg-deep)] px-1 pb-3 sm:px-0">
         <span className="truncate text-sm font-semibold text-[var(--muted)]">
-          Pulsa Enter para empezar
+          {startHint}
         </span>
         <div className="flex gap-2">
           <button
@@ -86,7 +89,7 @@ export function PlayerFrame({
             onClick={enterFullscreen}
             aria-label="Pantalla completa"
             title="Pantalla completa"
-            className="player-toolbar-btn flex size-11 items-center justify-center bg-[var(--marquee)] text-[var(--cabinet-deep)] transition hover:brightness-110"
+            className="player-toolbar-btn flex size-11 items-center justify-center rounded-lg bg-[var(--glow)] text-[var(--bg-deep)] transition hover:brightness-110"
           >
             <Maximize2 aria-hidden className="size-4" />
           </button>
@@ -98,7 +101,7 @@ export function PlayerFrame({
         ref={iframeRef}
         src={embedUrl}
         title={gameTitle}
-        allow="autoplay; fullscreen; gamepad"
+        allow="autoplay; fullscreen; gamepad; screen-wake-lock"
         allowFullScreen
         className="player-iframe block aspect-video min-h-[280px] w-full rounded-[14px] border-0 bg-black md:min-h-[560px]"
       />
