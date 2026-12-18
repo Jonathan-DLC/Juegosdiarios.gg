@@ -77,7 +77,10 @@ export default async function EmbedPage({ params }: PageProps) {
       : "",
     game.threads ? `window.EJS_threads = true;` : "",
     `window.EJS_startOnLoaded = true;`,
-    `window.EJS_color = "#394D82";`,
+    `window.EJS_color = "#2E3858";`,
+    // El emulador busca su traducción con el idioma del navegador (es-419, es-MX…)
+    // y en su CDN solo existe es-ES: sin fijarlo, pide un archivo que da 404.
+    `window.EJS_language = "es-ES";`,
   ]
     .filter(Boolean)
     .join("\n");
