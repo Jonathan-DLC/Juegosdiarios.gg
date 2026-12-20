@@ -26,6 +26,9 @@ export function PlayerFrame({
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [frameKey, setFrameKey] = useState(0);
+  // Tras reiniciar, el foco se queda en el botón de la página y las flechas la
+  // desplazaban. Al cargar el juego nuevo se devuelve el foco al iframe.
+  const focusAfterReload = useRef(false);
 
   async function enterFullscreen() {
     try {
@@ -68,7 +71,10 @@ export function PlayerFrame({
         <div className="flex gap-2">
           <button
             type="button"
-            onClick={() => setFrameKey((value) => value + 1)}
+            onClick={() => {
+              focusAfterReload.current = true;
+              setFrameKey((value) => value + 1);
+            }}
             aria-label="Reiniciar el juego"
             title="Reiniciar el juego"
             className={toolbarButton}
@@ -103,6 +109,11 @@ export function PlayerFrame({
         title={gameTitle}
         allow="autoplay; fullscreen; gamepad; screen-wake-lock"
         allowFullScreen
+        onLoad={() => {
+          if (!focusAfterReload.current) return;
+          focusAfterReload.current = false;
+          iframeRef.current?.focus({ preventScroll: true });
+        }}
         className="player-iframe block aspect-video min-h-[280px] w-full rounded-[14px] border-0 bg-black md:min-h-[560px]"
       />
     </section>
