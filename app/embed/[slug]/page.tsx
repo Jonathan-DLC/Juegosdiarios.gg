@@ -17,6 +17,26 @@ export function generateStaticParams() {
   }));
 }
 
+/**
+ * El emulador solo bloquea las teclas cuando el foco está en él y el juego ya
+ * arrancó. Si no (cargando, con un menú abierto o tras pulsar fuera de la
+ * imagen), las flechas y el espacio desplazaban la página que contiene el
+ * iframe. Aquí se bloquean siempre y, si el foco se quedó en el body, vuelve al
+ * juego para que las siguientes pulsaciones le lleguen.
+ */
+const KEEP_KEYS_IN_GAME = `(function () {
+  var scrollKeys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " ", "PageUp", "PageDown", "Home", "End"];
+  function isEditable(el) {
+    return !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+  }
+  window.addEventListener("keydown", function (event) {
+    if (event.key === "Tab" || event.ctrlKey || event.metaKey || event.altKey || isEditable(event.target)) return;
+    if (scrollKeys.indexOf(event.key) !== -1) event.preventDefault();
+    var game = document.getElementById("game");
+    if (game && document.activeElement === document.body) game.focus({ preventScroll: true });
+  });
+})();`;
+
 /** Mobile-optimised viewport: no zoom, no pull-to-refresh */
 export const viewport: Viewport = {
   width: "device-width",
@@ -81,6 +101,7 @@ export default async function EmbedPage({ params }: PageProps) {
     // El emulador busca su traducción con el idioma del navegador (es-419, es-MX…)
     // y en su CDN solo existe es-ES: sin fijarlo, pide un archivo que da 404.
     `window.EJS_language = "es-ES";`,
+    KEEP_KEYS_IN_GAME,
   ]
     .filter(Boolean)
     .join("\n");
